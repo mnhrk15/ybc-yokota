@@ -212,41 +212,18 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 
 /* Logo */
 .site-header__logo {
-  position: relative;
-  display: inline-grid;
-  grid-template-areas:
-    "main flourish"
-    "sub  sub";
-  align-items: end;
-  column-gap: 4px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
 }
-.site-header__logo-main {
-  grid-area: main;
-  font-family: var(--font-serif-en);
-  font-weight: 600;
-  font-size: 28px;
-  letter-spacing: 0.18em;
-  color: var(--color-ink);
+.site-header__logo-img {
+  width: auto;
+  height: 44px;
+  display: block;
 }
-.site-header__logo-flourish {
-  grid-area: flourish;
-  font-family: var(--font-serif-en);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 18px;
-  color: var(--color-pink);
-  transform: translate(-6px, 4px) rotate(-8deg);
-  letter-spacing: 0;
-}
-.site-header__logo-sub {
-  grid-area: sub;
-  font-family: var(--font-serif-en);
-  font-style: italic;
-  color: var(--color-text-soft);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  margin-top: 2px;
+.site-header.is-shrink .site-header__logo-img {
+  height: 38px;
+  transition: height var(--dur-base) var(--ease-out);
 }
 
 /* Nav */
@@ -862,39 +839,14 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   border-bottom: 1px solid var(--color-line-soft);
 }
 .site-footer__logo {
-  display: inline-grid;
-  grid-template-areas:
-    "main flourish"
-    "sub  sub";
-  align-items: end;
-  column-gap: 6px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
 }
-.site-footer__logo-main {
-  grid-area: main;
-  font-family: var(--font-serif-en);
-  font-weight: 600;
-  font-size: 34px;
-  letter-spacing: 0.18em;
-  color: var(--color-ink);
-}
-.site-footer__logo-flourish {
-  grid-area: flourish;
-  font-family: var(--font-serif-en);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 20px;
-  color: var(--color-pink);
-  transform: translate(-6px, 4px) rotate(-8deg);
-}
-.site-footer__logo-sub {
-  grid-area: sub;
-  font-family: var(--font-serif-en);
-  font-style: italic;
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  color: var(--color-text-soft);
-  margin-top: 4px;
+.site-footer__logo-img {
+  width: auto;
+  height: 56px;
+  display: block;
 }
 .site-footer__desc {
   font-size: 12px;
