@@ -903,8 +903,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 }
 .site-footer__sns { display: flex; gap: 10px; }
 .site-footer__sns-icon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--color-ink);
   color: #fff;
