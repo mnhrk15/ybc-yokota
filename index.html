@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOKOTA CORPORATION GROUP｜トータルビューティーグループ</title>
+  <meta name="description" content="神奈川（横浜・横須賀エリア）を中心にヘア・まつ毛・ネイル・エステの複数ブランドサロンを展開する美容企業、ヨコタコーポレーショングループ。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ SVG sprite (Lucide-derived strokes) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 6 6 6-6 6"/>
+      </symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6"/>
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </symbol>
+      <symbol id="i-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5c0-4.69-4.04-8.5-9-8.5S3 6.81 3 11.5c0 4.21 3.21 7.73 7.55 8.39.29.06.69.19.79.43.09.21.06.55.03.77l-.13.77c-.04.23-.18.9.79.49.96-.41 5.21-3.07 7.11-5.26h0c1.31-1.44 1.86-2.9 1.86-5.09z"/>
+      </symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="#" aria-label="YOKOTA CORPORATION GROUP">
+        <span class="site-header__logo-main">YOKOTA</span>
+        <span class="site-header__logo-flourish" aria-hidden="true">Lily</span>
+        <span class="site-header__logo-sub">corporation</span>
+      </a>
+
+      <nav class="global-nav" aria-label="グローバルナビゲーション">
+        <ul class="global-nav__list">
+          <li class="global-nav__item global-nav__item--active"><a href="#">トップページ</a></li>
+          <li class="global-nav__item"><a href="#">店舗案内</a></li>
+          <li class="global-nav__item"><a href="#">会社案内</a></li>
+          <li class="global-nav__item"><a href="#">会社沿革</a></li>
+          <li class="global-nav__item"><a href="#">採用情報</a></li>
+          <li class="global-nav__item"><a href="#">お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__cta">
+        <a class="btn btn--outline" href="#">
+          <span>ご予約はこちら</span>
+          <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-calendar"/></svg>
+        </a>
+        <a class="btn btn--primary" href="#">
+          <span>ご応募はこちら</span>
+          <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <img class="hero__bg"
+           src="assets/images/hero.png"
+           alt=""
+           width="1376" height="768"
+           loading="eager"
+           decoding="async"
+           fetchpriority="high">
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__copy">
+          <h1 class="hero__title">
+            わたしらしく、<br>
+            美しく、心地よく。
+          </h1>
+          <p class="hero__lead">
+            ヘアから、まつ毛・ネイル・エステまで、<br>
+            暮らしに寄り添う上質な時間をお届けします。
+          </p>
+        </div>
+      </div>
+
+      <aside class="hero__side" aria-label="SNSリンク">
+        <ul class="hero__sns">
+          <li class="hero__sns-item">
+            <a class="hero__sns-link" href="#" aria-label="Instagram">
+              <span class="hero__sns-icon"><svg width="14" height="14" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+              <span class="hero__sns-label">INSTAGRAM</span>
+              <span class="hero__sns-bar" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li class="hero__sns-item">
+            <a class="hero__sns-link" href="#" aria-label="LINE">
+              <span class="hero__sns-icon"><svg width="14" height="14" aria-hidden="true"><use href="#i-line"/></svg></span>
+              <span class="hero__sns-label">LINE</span>
+              <span class="hero__sns-bar" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
+        <div class="hero__scroll" aria-hidden="true">
+          <span class="hero__scroll-circle">SCROLL</span>
+          <span class="hero__scroll-line"></span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ Concept (OUR BRAND) ============ -->
+    <section class="concept">
+      <div class="l-container concept__inner">
+        <div class="concept__text">
+          <span class="eyebrow">OUR BRAND</span>
+          <h2 class="concept__title">
+            一人ひとりの美しさを、<br>
+            トータルでデザインする。
+          </h2>
+          <p class="concept__lead">
+            ヨコタコーポレーションは、ヘア・まつ毛・ネイル・エステの<br>
+            トータルビューティーサービスで、"自分らしい毎日"を<br>
+            支えるトータルビューティーグループです。<br>
+            お客様のライフスタイルに合わせた上質なひとときを、<br>
+            心からの想いに寄り添ってご提案しています。
+          </p>
+          <a class="link-button" href="#">
+            <span>転職をお考えの方へ</span>
+            <svg class="link-button__arrow" width="18" height="18" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+        </div>
+
+        <div class="concept__gallery">
+          <figure class="concept__gallery-item concept__gallery-item--a">
+            <img src="assets/images/concept-01.jpg"
+                 alt="FLAiR chocolat のヘアスタイル"
+                 width="1000" height="750"
+                 loading="lazy" decoding="async">
+          </figure>
+          <figure class="concept__gallery-item concept__gallery-item--b">
+            <img src="assets/images/concept-02.jpg"
+                 alt="Blue-Sky のモデル"
+                 width="1125" height="844"
+                 loading="lazy" decoding="async">
+          </figure>
+          <figure class="concept__gallery-item concept__gallery-item--c">
+            <img src="assets/images/concept-03.jpg"
+                 alt="サロン内装"
+                 width="1280" height="960"
+                 loading="lazy" decoding="async">
+          </figure>
+          <figure class="concept__gallery-item concept__gallery-item--d">
+            <img src="assets/images/concept-04.jpg"
+                 alt="サロンのシャンプースペース"
+                 width="1280" height="853"
+                 loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Salon (SALON LIST) ============ -->
+    <section class="salon">
+      <div class="l-container salon__inner">
+        <div class="salon__text">
+          <span class="eyebrow">SALON LIST</span>
+          <h2 class="salon__title">サロンを探す</h2>
+          <p class="salon__lead">
+            神奈川・横浜エリアを中心に、<br>
+            複数のサロンを展開しています。
+          </p>
+          <a class="btn btn--ghost-line" href="#">
+            <span>エリアから探す</span>
+            <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+        </div>
+
+        <div class="salon__cards">
+          <article class="salon-card">
+            <a class="salon-card__thumb" href="http://www.le-chocolat.jp/anne/" target="_blank" rel="noopener">
+              <img src="assets/images/salons/le-chocolat-anne.jpg"
+                   alt="le chocolat anne 店内"
+                   width="4500" height="3000"
+                   loading="lazy" decoding="async">
+            </a>
+            <p class="salon-card__brand"><span>YOKOTA</span><em>group</em></p>
+            <h3 class="salon-card__name">le chocolat anne</h3>
+            <p class="salon-card__location">横須賀中央駅前店</p>
+            <p class="salon-card__tag">— ヘア・まつ毛サロン</p>
+          </article>
+
+          <article class="salon-card">
+            <a class="salon-card__thumb" href="http://www.kamifusen-hair.com/" target="_blank" rel="noopener">
+              <img src="assets/images/salons/kamifu-sen-kamiooka.jpg"
+                   alt="カミフウセン上大岡店 店内"
+                   width="4500" height="3000"
+                   loading="lazy" decoding="async">
+            </a>
+            <p class="salon-card__brand"><span>YOKOTA</span><em>group</em></p>
+            <h3 class="salon-card__name">カミフウセン</h3>
+            <p class="salon-card__location">上大岡駅前</p>
+            <p class="salon-card__tag">— ヘアサロン</p>
+          </article>
+
+          <article class="salon-card">
+            <a class="salon-card__thumb" href="http://www.二俣川美容室.com/" target="_blank" rel="noopener">
+              <img src="assets/images/salons/blue-sky.jpg"
+                   alt="BLUE-SKY 店内"
+                   width="425" height="275"
+                   loading="lazy" decoding="async">
+            </a>
+            <p class="salon-card__brand"><span>YOKOTA</span><em>group</em></p>
+            <h3 class="salon-card__name">BLUE-SKY</h3>
+            <p class="salon-card__location">二俣川駅前ドンキホーテ店</p>
+            <p class="salon-card__tag">— ヘアサロン</p>
+          </article>
+
+          <article class="salon-card">
+            <a class="salon-card__thumb" href="http://www.上大岡美容院.com/" target="_blank" rel="noopener">
+              <img src="assets/images/salons/mingle-yokohama.jpg"
+                   alt="MINGLE yokohama 店内"
+                   width="425" height="275"
+                   loading="lazy" decoding="async">
+            </a>
+            <p class="salon-card__brand"><span>YOKOTA</span><em>group</em></p>
+            <h3 class="salon-card__name">MINGLE yokohama</h3>
+            <p class="salon-card__location">Wing上大岡 2F</p>
+            <p class="salon-card__tag">— ヘアサロン</p>
+          </article>
+
+          <a class="salon__all" href="#" aria-label="すべてのサロンを見る">
+            <span class="salon__all-icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
+            <span class="salon__all-text">すべての<br>サロンを見る</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Info (News / Instagram / Recruit) ============ -->
+    <section class="info">
+      <div class="l-container info__inner">
+
+        <!-- News -->
+        <div class="info__col info__news">
+          <header class="info__head">
+            <span class="eyebrow">NEWS</span>
+            <h3 class="info__heading">お知らせ</h3>
+          </header>
+          <ul class="news-list">
+            <li class="news-list__item">
+              <span class="news-list__date">2024.05.16</span>
+              <span class="news-list__tag">【お知らせ】</span>
+              <span class="news-list__title">価格改定のお知らせ</span>
+            </li>
+            <li class="news-list__item">
+              <span class="news-list__date">2024.05.01</span>
+              <span class="news-list__tag">【キャンペーン】</span>
+              <span class="news-list__title">初夏のヘアケアキャンペーン</span>
+            </li>
+            <li class="news-list__item">
+              <span class="news-list__date">2024.04.22</span>
+              <span class="news-list__tag">【お知らせ】</span>
+              <span class="news-list__title">全日本理美容選手権大会で入賞しました</span>
+            </li>
+            <li class="news-list__item">
+              <span class="news-list__date">2024.03.11</span>
+              <span class="news-list__tag">【採用情報】</span>
+              <span class="news-list__title">2027年新卒採用スタート</span>
+            </li>
+          </ul>
+          <a class="btn btn--ghost-line btn--sm" href="#">
+            <span>一覧を見る</span>
+            <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="info__col info__insta">
+          <header class="info__head">
+            <span class="eyebrow">INSTAGRAM</span>
+            <p class="info__handle">@yokota_corporation</p>
+          </header>
+          <div class="insta-wrap">
+            <ul class="insta-grid">
+              <li class="insta-grid__item">
+                <a href="#" aria-label="Instagram投稿 1">
+                  <img src="assets/images/instagram/post-01.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                </a>
+              </li>
+              <li class="insta-grid__item">
+                <a href="#" aria-label="Instagram投稿 2">
+                  <img src="assets/images/instagram/post-02.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                </a>
+              </li>
+              <li class="insta-grid__item">
+                <a href="#" aria-label="Instagram投稿 3">
+                  <img src="assets/images/instagram/post-03.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                </a>
+              </li>
+              <li class="insta-grid__item">
+                <a href="#" aria-label="Instagram投稿 4">
+                  <img src="assets/images/instagram/post-04.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                </a>
+              </li>
+              <li class="insta-grid__item">
+                <a href="#" aria-label="Instagram投稿 5">
+                  <img src="assets/images/instagram/post-05.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                </a>
+              </li>
+              <li class="insta-grid__item">
+                <a href="#" aria-label="Instagram投稿 6">
+                  <img src="assets/images/instagram/post-06.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                </a>
+              </li>
+            </ul>
+            <span class="insta-mark" aria-hidden="true">
+              <svg width="22" height="22"><use href="#i-instagram"/></svg>
+            </span>
+          </div>
+          <a class="btn btn--ghost-line btn--sm" href="#">
+            <span>Instagramを見る</span>
+            <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+        </div>
+
+        <!-- Recruit -->
+        <div class="info__col info__recruit">
+          <img class="recruit__photo"
+               src="assets/images/recruit.png"
+               alt="スタッフ"
+               width="1122" height="1402"
+               loading="lazy"
+               decoding="async">
+          <div class="recruit__veil" aria-hidden="true"></div>
+          <div class="recruit__body">
+            <span class="eyebrow">RECRUIT</span>
+            <h3 class="recruit__copy">
+              美容の仕事で、<br>
+              誰かの人生を輝かせる。
+            </h3>
+            <p class="recruit__lead">
+              ヨコタコーポレーションでは、<br>
+              ヘア・まつ毛・ネイル・エステの<br>
+              仲間を募集しています。
+            </p>
+            <a class="btn btn--ghost-line btn--sm" href="#">
+              <span>採用情報を見る</span>
+              <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About band ============ -->
+    <section class="about">
+      <img class="about__bg"
+           src="assets/images/about-banner.png"
+           alt=""
+           width="2172" height="724"
+           loading="lazy"
+           decoding="async">
+      <div class="about__veil" aria-hidden="true"></div>
+      <div class="l-container about__inner">
+        <div class="about__text">
+          <span class="eyebrow">YOKOTA CORPORATION GROUP</span>
+          <h2 class="about__title">わたしたちについて</h2>
+          <p class="about__lead">美容を通じて、地域と人の未来をつくるトータルビューティーグループ</p>
+        </div>
+        <a class="btn btn--ghost-line btn--lg" href="#">
+          <span>会社案内を見る</span>
+          <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="l-container">
+      <div class="site-footer__top">
+        <a class="site-footer__logo" href="#">
+          <span class="site-footer__logo-main">YOKOTA</span>
+          <span class="site-footer__logo-flourish" aria-hidden="true">Lily</span>
+          <span class="site-footer__logo-sub">corporation</span>
+        </a>
+        <p class="site-footer__desc">
+          ヨコタコーポレーショングループは、ヘア・まつ毛・ネイル・エステの<br>
+          トータルビューティーサービスを展開する美容企業です。<br>
+          神奈川（横浜・横須賀エリア）を中心に複数ブランドのサロンを運営し、<br>
+          お客さま一人ひとりの「美」と「心地よさ」をサポートしています。
+        </p>
+        <div class="site-footer__sns">
+          <a class="site-footer__sns-icon" href="#" aria-label="Instagram">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-instagram"/></svg>
+          </a>
+          <a class="site-footer__sns-icon site-footer__sns-icon--line" href="#" aria-label="LINE">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-line"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="site-footer__nav">
+        <div class="footer-col">
+          <h4 class="footer-col__title">サイト・店舗</h4>
+          <ul class="footer-col__list">
+            <li><a href="#">トップページ</a></li>
+            <li><a href="#">店舗案内</a></li>
+            <li><a href="#">ご予約について</a></li>
+            <li><a href="#">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col__title">会社案内</h4>
+          <ul class="footer-col__list">
+            <li><a href="#">会社案内</a></li>
+            <li><a href="#">会社沿革</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+            <li><a href="#">サイトマップ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col__title">採用情報</h4>
+          <ul class="footer-col__list">
+            <li><a href="#">採用情報</a></li>
+            <li><a href="#">募集要項</a></li>
+            <li><a href="#">教育システム</a></li>
+            <li><a href="#">リクルートブログ</a></li>
+            <li><a href="#">ご応募はこちら</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col__title">サポート</h4>
+          <ul class="footer-col__list">
+            <li><a href="#">ご予約について</a></li>
+            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+            <li><a href="#">サイトマップ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">© YOKOTA CORPORATION GROUP All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" aria-hidden="true"><use href="#i-chevron-up"/></svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
