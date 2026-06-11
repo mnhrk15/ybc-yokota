@@ -124,7 +124,7 @@ require __DIR__ . '/_includes/header.php';
             神奈川・横浜エリアを中心に、<br>
             複数のサロンを展開しています。
           </p>
-          <a class="btn btn--ghost-line" href="https://www.ybc-yokota.com/shoplist.html">
+          <a class="btn btn--ghost-line" href="/shoplist.php">
             <span>エリアから探す</span>
             <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
@@ -155,7 +155,7 @@ ksort($featured);
           </article>
 <?php endforeach; ?>
 
-          <a class="salon__all" href="https://www.ybc-yokota.com/shoplist.html" aria-label="すべてのサロンを見る">
+          <a class="salon__all" href="/shoplist.php" aria-label="すべてのサロンを見る">
             <span class="salon__all-icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
             <span class="salon__all-text">すべての<br>サロンを見る</span>
           </a>

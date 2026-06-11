@@ -37,7 +37,7 @@
           <h4 class="footer-col__title">サイト・店舗</h4>
           <ul class="footer-col__list">
             <li><a href="<?= $page['nav'] === 'top' ? '#top' : '/' ?>">トップページ</a></li>
-            <li><a href="https://www.ybc-yokota.com/shoplist.html">店舗案内</a></li>
+            <li><a href="/shoplist.php">店舗案内</a></li>
             <li><a href="https://www.ybc-yokota.com/recruit/contact/">お問い合わせ</a></li>
           </ul>
         </div>
