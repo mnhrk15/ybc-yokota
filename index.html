@@ -2,15 +2,52 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=1280">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YOKOTA CORPORATION GROUP｜トータルビューティーグループ</title>
   <meta name="description" content="神奈川（横浜・横須賀エリア）を中心にヘア・まつ毛・ネイル・エステの複数ブランドサロンを展開する美容企業、ヨコタコーポレーショングループ。">
+  <meta name="theme-color" content="#faf6f0">
+  <!-- canonical / og:url はトップページ置き換え前提の想定URL。デプロイ先が変わる場合は要調整 -->
+  <link rel="canonical" href="https://www.ybc-yokota.com/">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YOKOTA CORPORATION GROUP｜トータルビューティーグループ">
+  <meta property="og:description" content="神奈川（横浜・横須賀エリア）を中心にヘア・まつ毛・ネイル・エステの複数ブランドサロンを展開する美容企業、ヨコタコーポレーショングループ。">
+  <meta property="og:url" content="https://www.ybc-yokota.com/">
+  <meta property="og:image" content="https://www.ybc-yokota.com/assets/images/hero.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "株式会社ヨコタコーポレーション",
+    "alternateName": "YOKOTA CORPORATION GROUP",
+    "url": "https://www.ybc-yokota.com/",
+    "logo": "https://www.ybc-yokota.com/assets/images/logo.png",
+    "telephone": "+81-45-845-3777",
+    "foundingDate": "1957",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "神奈川県",
+      "addressLocality": "横浜市・横須賀市",
+      "addressCountry": "JP"
+    },
+    "sameAs": [
+      "https://www.instagram.com/yokota_corporation/",
+      "https://twitter.com/YokotaGroup",
+      "https://www.facebook.com/yokota.group"
+    ],
+    "description": "神奈川（横浜・横須賀エリア）を中心にヘア・まつ毛・ネイル・エステの複数ブランドサロンを展開するトータルビューティーグループ。"
+  }
+  </script>
 </head>
-<body>
+<body id="top">
+
+  <a class="skip-link" href="#main">本文へ移動</a>
 
   <!-- ============ SVG sprite (Lucide-derived strokes) ============ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -48,7 +85,7 @@
   <!-- ============ Header ============ -->
   <header class="site-header" id="siteHeader">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="#" aria-label="YOKOTA CORPORATION GROUP">
+      <a class="site-header__logo" href="#top" aria-label="YOKOTA CORPORATION GROUP">
         <picture>
           <source type="image/webp" srcset="assets/images/logo.webp">
           <img class="site-header__logo-img"
@@ -61,25 +98,46 @@
 
       <nav class="global-nav" aria-label="グローバルナビゲーション">
         <ul class="global-nav__list">
-          <li class="global-nav__item global-nav__item--active"><a href="#">トップページ</a></li>
-          <li class="global-nav__item"><a href="#">店舗案内</a></li>
-          <li class="global-nav__item"><a href="#">会社案内</a></li>
-          <li class="global-nav__item"><a href="#">会社沿革</a></li>
-          <li class="global-nav__item"><a href="#">採用情報</a></li>
-          <li class="global-nav__item"><a href="#">お問い合わせ</a></li>
+          <li class="global-nav__item global-nav__item--active"><a href="#top">トップページ</a></li>
+          <li class="global-nav__item"><a href="https://www.ybc-yokota.com/shoplist.html">店舗案内</a></li>
+          <li class="global-nav__item"><a href="https://www.ybc-yokota.com/profile.html">会社案内</a></li>
+          <li class="global-nav__item"><a href="https://www.ybc-yokota.com/history.html">会社沿革</a></li>
+          <li class="global-nav__item"><a href="https://www.ybc-yokota.com/recruit/renewal/">採用情報</a></li>
+          <li class="global-nav__item"><a href="https://www.ybc-yokota.com/recruit/contact/">お問い合わせ</a></li>
         </ul>
       </nav>
 
       <div class="site-header__cta">
-        <a class="btn btn--primary" href="#">
+        <a class="btn btn--primary" href="https://www.ybc-yokota.com/recruit/contact/">
           <span>ご応募はこちら</span>
           <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </a>
       </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="モバイルナビゲーション">
+      <ul class="mobile-menu__list">
+        <li><a href="#top">トップページ</a></li>
+        <li><a href="https://www.ybc-yokota.com/shoplist.html">店舗案内</a></li>
+        <li><a href="https://www.ybc-yokota.com/profile.html">会社案内</a></li>
+        <li><a href="https://www.ybc-yokota.com/history.html">会社沿革</a></li>
+        <li><a href="https://www.ybc-yokota.com/recruit/renewal/">採用情報</a></li>
+        <li><a href="https://www.ybc-yokota.com/recruit/contact/">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary mobile-menu__cta" href="https://www.ybc-yokota.com/recruit/contact/">
+      <span>ご応募はこちら</span>
+      <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+    </a>
+  </div>
+
+  <main id="main">
 
     <!-- ============ Hero ============ -->
     <section class="hero">
@@ -111,14 +169,14 @@
       <aside class="hero__side" aria-label="SNSリンク">
         <ul class="hero__sns">
           <li class="hero__sns-item">
-            <a class="hero__sns-link" href="#" aria-label="Instagram">
+            <a class="hero__sns-link" href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <span class="hero__sns-icon"><svg width="14" height="14" aria-hidden="true"><use href="#i-instagram"/></svg></span>
               <span class="hero__sns-label">INSTAGRAM</span>
               <span class="hero__sns-bar" aria-hidden="true"></span>
             </a>
           </li>
           <li class="hero__sns-item">
-            <a class="hero__sns-link" href="#" aria-label="LINE">
+            <a class="hero__sns-link" href="https://page.line.me/ros3143v?openQrModal=true" target="_blank" rel="noopener noreferrer" aria-label="LINE">
               <span class="hero__sns-icon"><svg width="14" height="14" aria-hidden="true"><use href="#i-line"/></svg></span>
               <span class="hero__sns-label">LINE</span>
               <span class="hero__sns-bar" aria-hidden="true"></span>
@@ -148,7 +206,7 @@
             お客様のライフスタイルに合わせた上質なひとときを、<br>
             心からの想いに寄り添ってご提案しています。
           </p>
-          <a class="link-button" href="#">
+          <a class="link-button" href="https://www.ybc-yokota.com/recruit/requirements/">
             <span>転職をお考えの方へ</span>
             <svg class="link-button__arrow" width="18" height="18" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
@@ -193,7 +251,7 @@
             神奈川・横浜エリアを中心に、<br>
             複数のサロンを展開しています。
           </p>
-          <a class="btn btn--ghost-line" href="#">
+          <a class="btn btn--ghost-line" href="https://www.ybc-yokota.com/shoplist.html">
             <span>エリアから探す</span>
             <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
@@ -201,10 +259,10 @@
 
         <div class="salon__cards">
           <article class="salon-card">
-            <a class="salon-card__thumb" href="http://www.le-chocolat.jp/anne/" target="_blank" rel="noopener">
+            <a class="salon-card__thumb" href="https://www.le-chocolat.jp/anne/" target="_blank" rel="noopener noreferrer">
               <img src="assets/images/salons/le-chocolat-anne.jpg"
                    alt="le chocolat anne 店内"
-                   width="4500" height="3000"
+                   width="800" height="533"
                    loading="lazy" decoding="async">
             </a>
             <p class="salon-card__brand"><span>YOKOTA</span><em>group</em></p>
@@ -214,10 +272,10 @@
           </article>
 
           <article class="salon-card">
-            <a class="salon-card__thumb" href="http://www.kamifusen-hair.com/" target="_blank" rel="noopener">
+            <a class="salon-card__thumb" href="https://www.kamifusen-hair.com/" target="_blank" rel="noopener noreferrer">
               <img src="assets/images/salons/kamifu-sen-kamiooka.jpg"
                    alt="カミフウセン上大岡店 店内"
-                   width="4500" height="3000"
+                   width="800" height="533"
                    loading="lazy" decoding="async">
             </a>
             <p class="salon-card__brand"><span>YOKOTA</span><em>group</em></p>
@@ -227,7 +285,7 @@
           </article>
 
           <article class="salon-card">
-            <a class="salon-card__thumb" href="http://www.二俣川美容室.com/" target="_blank" rel="noopener">
+            <a class="salon-card__thumb" href="https://二俣川美容室.com/" target="_blank" rel="noopener noreferrer">
               <img src="assets/images/salons/blue-sky.jpg"
                    alt="BLUE-SKY 店内"
                    width="425" height="275"
@@ -240,7 +298,7 @@
           </article>
 
           <article class="salon-card">
-            <a class="salon-card__thumb" href="http://www.上大岡美容院.com/" target="_blank" rel="noopener">
+            <a class="salon-card__thumb" href="https://上大岡美容院.com/" target="_blank" rel="noopener noreferrer">
               <img src="assets/images/salons/mingle-yokohama.jpg"
                    alt="MINGLE yokohama 店内"
                    width="425" height="275"
@@ -252,7 +310,7 @@
             <p class="salon-card__tag">— ヘアサロン</p>
           </article>
 
-          <a class="salon__all" href="#" aria-label="すべてのサロンを見る">
+          <a class="salon__all" href="https://www.ybc-yokota.com/shoplist.html" aria-label="すべてのサロンを見る">
             <span class="salon__all-icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
             <span class="salon__all-text">すべての<br>サロンを見る</span>
           </a>
@@ -272,27 +330,27 @@
           </header>
           <ul class="news-list">
             <li class="news-list__item">
-              <span class="news-list__date">2024.05.16</span>
+              <span class="news-list__date">2020.07.09</span>
               <span class="news-list__tag">【お知らせ】</span>
-              <span class="news-list__title">価格改定のお知らせ</span>
+              <span class="news-list__title">コロナウイルス対策に関する「安心」の口コミを多数頂いております</span>
             </li>
             <li class="news-list__item">
-              <span class="news-list__date">2024.05.01</span>
-              <span class="news-list__tag">【キャンペーン】</span>
-              <span class="news-list__title">初夏のヘアケアキャンペーン</span>
+              <span class="news-list__date">2017.09.25</span>
+              <span class="news-list__tag">【受賞】</span>
+              <span class="news-list__title">STYLING COLLECTION（全日本理美容選手権大会）で総合入賞など多数受賞</span>
             </li>
             <li class="news-list__item">
-              <span class="news-list__date">2024.04.22</span>
-              <span class="news-list__tag">【お知らせ】</span>
-              <span class="news-list__title">全日本理美容選手権大会で入賞しました</span>
+              <span class="news-list__date">2016.01.13</span>
+              <span class="news-list__tag">【イベント】</span>
+              <span class="news-list__title">ULTRA TEENS FES「超十代」に参加します</span>
             </li>
             <li class="news-list__item">
-              <span class="news-list__date">2024.03.11</span>
-              <span class="news-list__tag">【採用情報】</span>
-              <span class="news-list__title">2027年新卒採用スタート</span>
+              <span class="news-list__date">2015.12.03</span>
+              <span class="news-list__tag">【受賞】</span>
+              <span class="news-list__title">SPC JAPAN ワインディングジュニア部門 全国準優勝</span>
             </li>
           </ul>
-          <a class="btn btn--ghost-line btn--sm" href="#">
+          <a class="btn btn--ghost-line btn--sm" href="https://www.ybc-yokota.com/blog/topic/">
             <span>一覧を見る</span>
             <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
@@ -307,33 +365,33 @@
           <div class="insta-wrap">
             <ul class="insta-grid">
               <li class="insta-grid__item">
-                <a href="#" aria-label="Instagram投稿 1">
-                  <img src="assets/images/instagram/post-01.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                <a href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram投稿 1">
+                  <img src="assets/images/instagram/post-01.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
                 </a>
               </li>
               <li class="insta-grid__item">
-                <a href="#" aria-label="Instagram投稿 2">
-                  <img src="assets/images/instagram/post-02.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                <a href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram投稿 2">
+                  <img src="assets/images/instagram/post-02.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
                 </a>
               </li>
               <li class="insta-grid__item">
-                <a href="#" aria-label="Instagram投稿 3">
-                  <img src="assets/images/instagram/post-03.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                <a href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram投稿 3">
+                  <img src="assets/images/instagram/post-03.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
                 </a>
               </li>
               <li class="insta-grid__item">
-                <a href="#" aria-label="Instagram投稿 4">
-                  <img src="assets/images/instagram/post-04.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                <a href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram投稿 4">
+                  <img src="assets/images/instagram/post-04.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
                 </a>
               </li>
               <li class="insta-grid__item">
-                <a href="#" aria-label="Instagram投稿 5">
-                  <img src="assets/images/instagram/post-05.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                <a href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram投稿 5">
+                  <img src="assets/images/instagram/post-05.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
                 </a>
               </li>
               <li class="insta-grid__item">
-                <a href="#" aria-label="Instagram投稿 6">
-                  <img src="assets/images/instagram/post-06.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                <a href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram投稿 6">
+                  <img src="assets/images/instagram/post-06.jpg" alt="" width="600" height="600" loading="lazy" decoding="async">
                 </a>
               </li>
             </ul>
@@ -341,7 +399,7 @@
               <svg width="22" height="22"><use href="#i-instagram"/></svg>
             </span>
           </div>
-          <a class="btn btn--ghost-line btn--sm" href="#">
+          <a class="btn btn--ghost-line btn--sm" href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer">
             <span>Instagramを見る</span>
             <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
@@ -370,7 +428,7 @@
               ヘア・まつ毛・ネイル・エステの<br>
               仲間を募集しています。
             </p>
-            <a class="btn btn--ghost-line btn--sm" href="#">
+            <a class="btn btn--ghost-line btn--sm" href="https://www.ybc-yokota.com/recruit/renewal/">
               <span>採用情報を見る</span>
               <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
             </a>
@@ -397,7 +455,7 @@
           <h2 class="about__title">わたしたちについて</h2>
           <p class="about__lead">美容を通じて、地域と人の未来をつくるトータルビューティーグループ</p>
         </div>
-        <a class="btn btn--ghost-line btn--lg" href="#">
+        <a class="btn btn--ghost-line btn--lg" href="https://www.ybc-yokota.com/profile.html">
           <span>会社案内を見る</span>
           <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </a>
@@ -410,7 +468,7 @@
   <footer class="site-footer">
     <div class="l-container">
       <div class="site-footer__top">
-        <a class="site-footer__logo" href="#" aria-label="YOKOTA CORPORATION GROUP">
+        <a class="site-footer__logo" href="#top" aria-label="YOKOTA CORPORATION GROUP">
           <picture>
             <source type="image/webp" srcset="assets/images/logo.webp">
             <img class="site-footer__logo-img"
@@ -428,10 +486,10 @@
           お客さま一人ひとりの「美」と「心地よさ」をサポートしています。
         </p>
         <div class="site-footer__sns">
-          <a class="site-footer__sns-icon" href="#" aria-label="Instagram">
+          <a class="site-footer__sns-icon" href="https://www.instagram.com/yokota_corporation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <svg width="18" height="18" aria-hidden="true"><use href="#i-instagram"/></svg>
           </a>
-          <a class="site-footer__sns-icon site-footer__sns-icon--line" href="#" aria-label="LINE">
+          <a class="site-footer__sns-icon site-footer__sns-icon--line" href="https://page.line.me/ros3143v?openQrModal=true" target="_blank" rel="noopener noreferrer" aria-label="LINE">
             <svg width="18" height="18" aria-hidden="true"><use href="#i-line"/></svg>
           </a>
         </div>
@@ -441,44 +499,42 @@
         <div class="footer-col">
           <h4 class="footer-col__title">サイト・店舗</h4>
           <ul class="footer-col__list">
-            <li><a href="#">トップページ</a></li>
-            <li><a href="#">店舗案内</a></li>
-            <li><a href="#">ご予約について</a></li>
-            <li><a href="#">お問い合わせ</a></li>
+            <li><a href="#top">トップページ</a></li>
+            <li><a href="https://www.ybc-yokota.com/shoplist.html">店舗案内</a></li>
+            <li><a href="https://www.ybc-yokota.com/recruit/contact/">お問い合わせ</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4 class="footer-col__title">会社案内</h4>
           <ul class="footer-col__list">
-            <li><a href="#">会社案内</a></li>
-            <li><a href="#">会社沿革</a></li>
-            <li><a href="#">プライバシーポリシー</a></li>
-            <li><a href="#">サイトマップ</a></li>
+            <li><a href="https://www.ybc-yokota.com/profile.html">会社案内</a></li>
+            <li><a href="https://www.ybc-yokota.com/history.html">会社沿革</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4 class="footer-col__title">採用情報</h4>
           <ul class="footer-col__list">
-            <li><a href="#">採用情報</a></li>
-            <li><a href="#">募集要項</a></li>
-            <li><a href="#">教育システム</a></li>
-            <li><a href="#">リクルートブログ</a></li>
-            <li><a href="#">ご応募はこちら</a></li>
+            <li><a href="https://www.ybc-yokota.com/recruit/renewal/">採用情報</a></li>
+            <li><a href="https://www.ybc-yokota.com/recruit/requirements/">募集要項</a></li>
+            <li><a href="https://www.ybc-yokota.com/recruit/teaching/">教育システム</a></li>
+            <li><a href="https://www.ybc-yokota.com/blog/topic/">リクルートブログ</a></li>
+            <li><a href="https://www.ybc-yokota.com/recruit/contact/">ご応募はこちら</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 class="footer-col__title">サポート</h4>
+          <h4 class="footer-col__title">ブランドサイト</h4>
           <ul class="footer-col__list">
-            <li><a href="#">ご予約について</a></li>
-            <li><a href="#">お問い合わせ</a></li>
-            <li><a href="#">プライバシーポリシー</a></li>
-            <li><a href="#">サイトマップ</a></li>
+            <li><a href="https://quol-salon.com/" target="_blank" rel="noopener noreferrer">Quol</a></li>
+            <li><a href="https://www.le-chocolat.jp/" target="_blank" rel="noopener noreferrer">le chocolat</a></li>
+            <li><a href="https://www.kamifusen-hair.com/" target="_blank" rel="noopener noreferrer">カミフウセン</a></li>
+            <li><a href="https://二俣川美容室.com/" target="_blank" rel="noopener noreferrer">BLUE-SKY</a></li>
+            <li><a href="https://上大岡美容院.com/" target="_blank" rel="noopener noreferrer">MINGLE yokohama</a></li>
           </ul>
         </div>
       </div>
 
       <div class="site-footer__bottom">
-        <p class="site-footer__copy">© YOKOTA CORPORATION GROUP All Rights Reserved.</p>
+        <p class="site-footer__copy">© 2011-2026 株式会社ヨコタコーポレーション All Rights Reserved.</p>
       </div>
     </div>
   </footer>

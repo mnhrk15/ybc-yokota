@@ -1,6 +1,6 @@
 /* =========================================================
    YOKOTA CORPORATION GROUP — Top page
-   Target: desktop (1280–1440px+). Mobile out of scope.
+   Responsive: desktop-first. Breakpoints at 1100px / 768px.
    ========================================================= */
 
 /* === 1. Tokens =========================================== */
@@ -35,7 +35,8 @@
 
   /* Layout */
   --container: 1240px;
-  --section-pad: 120px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-pad: clamp(64px, 12vw, 120px);
 
   /* Motion */
   --ease-out:  cubic-bezier(.16, 1, .3, 1);
@@ -93,8 +94,26 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .l-container {
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: 40px;
+  padding-inline: var(--gutter);
 }
+
+/* Skip link (a11y) */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 14px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  transform: translateY(-200%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.skip-link:focus { transform: translateY(0); }
 
 /* Eyebrow caption */
 .eyebrow {
@@ -201,7 +220,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 40px;
-  padding: 18px 40px;
+  padding: 18px var(--gutter);
   transition: padding var(--dur-base) var(--ease-out);
 }
 .site-header.is-shrink {
@@ -220,10 +239,10 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   width: auto;
   height: 44px;
   display: block;
+  transition: height var(--dur-base) var(--ease-out);
 }
 .site-header.is-shrink .site-header__logo-img {
   height: 38px;
-  transition: height var(--dur-base) var(--ease-out);
 }
 
 /* Nav */
@@ -257,6 +276,66 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .global-nav__item--active a::after { width: 80%; left: 10%; }
 
 .site-header__cta { display: flex; gap: 10px; }
+
+/* Hamburger (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+.nav-toggle span {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1.5px;
+  background: var(--color-ink);
+  transition: transform var(--dur-base) var(--ease-out),
+              opacity var(--dur-base) var(--ease-out),
+              top var(--dur-base) var(--ease-out);
+}
+.nav-toggle span:nth-child(1) { top: 16px; }
+.nav-toggle span:nth-child(2) { top: 22px; }
+.nav-toggle span:nth-child(3) { top: 28px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+/* Mobile menu (under the sticky header) */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  padding: 110px var(--gutter) 32px;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  transform: translateY(-2%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out);
+  overflow-y: auto;
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-menu__list {
+  border-top: 1px solid var(--color-line);
+}
+.mobile-menu__list a {
+  display: block;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-serif-jp);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+}
+.mobile-menu__cta { width: 100%; }
 
 /* === 6. Hero (image fills section, text overlays) ========= */
 .hero {
@@ -308,7 +387,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .hero__title {
   font-family: var(--font-serif-jp);
   font-weight: 500;
-  font-size: 44px;
+  font-size: clamp(30px, 3.5vw, 44px);
   line-height: 1.55;
   letter-spacing: 0.08em;
   color: var(--color-ink);
@@ -407,7 +486,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin-top: 24px;
   font-family: var(--font-serif-jp);
   font-weight: 500;
-  font-size: 30px;
+  font-size: clamp(24px, 2.4vw, 30px);
   line-height: 1.75;
   letter-spacing: 0.06em;
   color: var(--color-ink);
@@ -489,7 +568,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin-top: 16px;
   font-family: var(--font-serif-jp);
   font-weight: 500;
-  font-size: 30px;
+  font-size: clamp(24px, 2.4vw, 30px);
   letter-spacing: 0.08em;
   color: var(--color-ink);
 }
@@ -601,7 +680,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 
 /* === 9. Info row (News / Insta / Recruit) ================ */
 .info {
-  padding-block: 110px;
+  padding-block: clamp(64px, 11vw, 110px);
   background: var(--color-base);
 }
 .info__inner {
@@ -813,7 +892,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin-top: 10px;
   font-family: var(--font-serif-jp);
   font-weight: 500;
-  font-size: 28px;
+  font-size: clamp(22px, 2.2vw, 28px);
   letter-spacing: 0.1em;
   color: var(--color-ink);
 }
@@ -934,3 +1013,112 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   transform: translateY(0);
 }
 .to-top:hover { background: var(--color-bg-soft); box-shadow: var(--shadow-card); }
+
+/* === 13. Responsive ====================================== */
+@media (max-width: 1100px) {
+  /* Header: collapse nav into hamburger */
+  .global-nav { display: none; }
+  .site-header__cta { display: none; }
+  .nav-toggle { display: block; justify-self: end; }
+  .site-header__inner {
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    padding-block: 12px;
+  }
+
+  .hero__side { right: 16px; }
+
+  .concept__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .salon__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .salon__cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 14px;
+  }
+  .salon__all {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .info__inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .info__recruit { min-height: 420px; }
+
+  .about__inner { padding-left: 32%; }
+
+  .site-footer__top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .site-footer__nav { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  /* Hero: copy moves to the bottom, veil fades upward */
+  .hero { min-height: 540px; }
+  .hero__content {
+    min-height: 540px;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0 var(--gutter) 48px;
+  }
+  .hero__copy {
+    max-width: 100%;
+    padding-right: 0;
+  }
+  .hero__veil {
+    background:
+      linear-gradient(180deg,
+        rgba(250,246,240,0)   30%,
+        rgba(250,246,240,.55) 60%,
+        rgba(250,246,240,.92) 85%,
+        rgba(250,246,240,.96) 100%);
+  }
+  .hero__side { display: none; }
+  .hero__lead { margin-top: 20px; }
+
+  .concept__gallery { grid-template-rows: auto auto; }
+  .concept__gallery-item { aspect-ratio: 4 / 3; }
+  .concept__lead br { display: none; }
+
+  .salon-card__name { font-size: 18px; }
+
+  .news-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .news-list__title { flex-basis: 100%; }
+
+  .recruit__body { max-width: 85%; }
+
+  .about { min-height: auto; }
+  .about__inner {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 24px;
+    padding-left: var(--gutter);
+    padding-block: 48px;
+  }
+  .about__veil { background: rgba(239, 227, 211, 0.88); }
+
+  .site-footer__desc br { display: none; }
+  .site-footer__nav { gap: 28px 20px; }
+
+  .to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
