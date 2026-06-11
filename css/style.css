@@ -1164,7 +1164,296 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   text-underline-offset: 3px;
 }
 
-/* === 15. Responsive ====================================== */
+/* === 15. Profile (profile.php) =========================== */
+.page-subnav {
+  border-bottom: 1px solid var(--color-line-soft);
+  background: var(--color-base);
+}
+.page-subnav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 36px;
+}
+.page-subnav__list a {
+  display: inline-block;
+  padding: 16px 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+.page-subnav__list a:hover {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-brown);
+}
+
+.profile-section {
+  padding-block: clamp(56px, 8vw, 88px);
+  scroll-margin-top: 90px;
+}
+.profile-section--soft { background: var(--color-bg-soft); }
+.profile-section__head { margin-bottom: clamp(28px, 4vw, 40px); }
+.profile-section__title {
+  margin-top: 12px;
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: clamp(22px, 2.2vw, 28px);
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+}
+
+/* Overview / Access の定義リスト */
+.profile-table {
+  margin: 0;
+  max-width: 860px;
+  border-top: 1px solid var(--color-line);
+}
+.profile-table__row {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 10px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--color-line-soft);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.profile-table__row dt {
+  color: var(--color-text-soft);
+  letter-spacing: 0.06em;
+}
+.profile-table__row dd {
+  margin: 0;
+  color: var(--color-text);
+}
+.profile-table__row dd a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.profile-table__row dd a:hover { color: var(--color-brown); }
+
+/* 経営理念・クレド */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+.philosophy-block__title {
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--color-ink);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-line);
+}
+.philosophy-list {
+  counter-reset: philosophy;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.philosophy-list li {
+  counter-increment: philosophy;
+  position: relative;
+  padding-left: 2.4em;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.philosophy-list li::before {
+  content: counter(philosophy, cjk-ideographic) "、";
+  position: absolute;
+  left: 0;
+  color: var(--color-brown);
+  font-family: var(--font-serif-jp);
+}
+.philosophy-list__label {
+  display: block;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.philosophy-list__desc {
+  display: block;
+  color: var(--color-text-soft);
+}
+
+/* 代表挨拶 */
+.greeting__grid {
+  display: grid;
+  grid-template-columns: 1fr 185px;
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+  max-width: 980px;
+}
+.greeting__subtitle {
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--color-brown-deep);
+  margin-bottom: 12px;
+}
+.greeting__text p { font-size: 13px; line-height: 2.1; }
+.greeting__text p + .greeting__subtitle { margin-top: 32px; }
+.greeting__close {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line-soft);
+  font-family: var(--font-serif-jp);
+  color: var(--color-ink);
+}
+.greeting__sign {
+  margin-top: 16px;
+  text-align: right;
+  font-family: var(--font-serif-jp);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+}
+.greeting__portrait {
+  margin: 0;
+  max-width: 185px;
+}
+.greeting__portrait img { border-radius: 2px; }
+
+/* 事業部 */
+.operation__lead { font-size: 13px; line-height: 2.1; max-width: 860px; }
+.operation__subtitle,
+.access__subtitle {
+  margin-top: clamp(32px, 5vw, 48px);
+  margin-bottom: 20px;
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--color-ink);
+}
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 980px;
+}
+.pillar {
+  background: var(--color-base);
+  border: 1px solid var(--color-line-soft);
+  border-radius: 2px;
+  padding: 26px 24px;
+}
+.pillar__no {
+  font-family: var(--font-serif-en);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--color-pink);
+}
+.pillar__title {
+  margin-top: 8px;
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+}
+.pillar__desc {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--color-text-soft);
+}
+.operation__close {
+  margin-top: 24px;
+  font-size: 13px;
+  font-family: var(--font-serif-jp);
+  color: var(--color-ink);
+}
+.staff-grid {
+  margin-top: clamp(32px, 5vw, 48px);
+  display: flex;
+  gap: clamp(24px, 4vw, 48px);
+  flex-wrap: wrap;
+}
+.staff-card {
+  margin: 0;
+  max-width: 290px;
+}
+.staff-card img { border-radius: 2px; }
+.staff-card figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+}
+.staff-card figcaption span {
+  margin-right: 10px;
+  font-size: 11px;
+  color: var(--color-text-soft);
+}
+
+/* アクセス */
+.access-map {
+  margin-top: clamp(24px, 4vw, 36px);
+  max-width: 860px;
+  aspect-ratio: 16 / 9;
+  max-height: 420px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--color-bg-soft);
+}
+.access-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.access-map__link { margin-top: 14px; }
+.access-route {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 980px;
+}
+.access-route__block {
+  background: var(--color-bg-soft);
+  border-radius: 2px;
+  padding: 24px;
+}
+.access-route__block h4 {
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--color-brown-deep);
+  margin-bottom: 10px;
+}
+.access-route__block p { font-size: 12px; line-height: 2; }
+.access-route__note {
+  margin-top: 10px;
+  color: var(--color-text-soft);
+}
+.access-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 28px 20px;
+  max-width: 1000px;
+}
+.access-steps__item figure { margin: 0; }
+.access-steps__item img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.access-steps__item figcaption {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+/* === 17. Responsive ====================================== */
 @media (max-width: 1100px) {
   /* Header: collapse nav into hamburger */
   .global-nav { display: none; }
@@ -1205,6 +1494,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .info__recruit { min-height: 420px; }
 
   .shop-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .philosophy-grid { grid-template-columns: 1fr; }
 
   .about__inner { padding-left: 32%; }
 
@@ -1250,6 +1541,13 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
     gap: 40px;
   }
   .shop-card__name { font-size: 18px; }
+
+  .page-subnav__list { gap: 0 22px; }
+  .profile-table__row { grid-template-columns: 7em 1fr; }
+  .greeting__grid { grid-template-columns: 1fr; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .access-route { grid-template-columns: 1fr; }
+  .access-steps { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
 
   .news-list__item {
     display: flex;
