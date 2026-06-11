@@ -52,8 +52,8 @@
         <ul class="global-nav__list">
           <li class="global-nav__item<?= $page['nav'] === 'top' ? ' global-nav__item--active' : '' ?>"><a href="<?= $page['nav'] === 'top' ? '#top' : '/' ?>">トップページ</a></li>
           <li class="global-nav__item<?= $page['nav'] === 'shoplist' ? ' global-nav__item--active' : '' ?>"><a href="/shoplist.php">店舗案内</a></li>
-          <li class="global-nav__item<?= $page['nav'] === 'profile' ? ' global-nav__item--active' : '' ?>"><a href="https://www.ybc-yokota.com/profile.html">会社案内</a></li>
-          <li class="global-nav__item<?= $page['nav'] === 'history' ? ' global-nav__item--active' : '' ?>"><a href="https://www.ybc-yokota.com/history.html">会社沿革</a></li>
+          <li class="global-nav__item<?= $page['nav'] === 'profile' ? ' global-nav__item--active' : '' ?>"><a href="/profile.php">会社案内</a></li>
+          <li class="global-nav__item<?= $page['nav'] === 'history' ? ' global-nav__item--active' : '' ?>"><a href="/history.php">会社沿革</a></li>
           <li class="global-nav__item<?= $page['nav'] === 'recruit' ? ' global-nav__item--active' : '' ?>"><a href="https://www.ybc-yokota.com/recruit/renewal/">採用情報</a></li>
           <li class="global-nav__item<?= $page['nav'] === 'contact' ? ' global-nav__item--active' : '' ?>"><a href="https://www.ybc-yokota.com/recruit/contact/">お問い合わせ</a></li>
         </ul>
@@ -77,8 +77,8 @@
       <ul class="mobile-menu__list">
         <li><a href="<?= $page['nav'] === 'top' ? '#top' : '/' ?>">トップページ</a></li>
         <li><a href="/shoplist.php">店舗案内</a></li>
-        <li><a href="https://www.ybc-yokota.com/profile.html">会社案内</a></li>
-        <li><a href="https://www.ybc-yokota.com/history.html">会社沿革</a></li>
+        <li><a href="/profile.php">会社案内</a></li>
+        <li><a href="/history.php">会社沿革</a></li>
         <li><a href="https://www.ybc-yokota.com/recruit/renewal/">採用情報</a></li>
         <li><a href="https://www.ybc-yokota.com/recruit/contact/">お問い合わせ</a></li>
       </ul>

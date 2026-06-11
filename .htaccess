@@ -12,14 +12,14 @@
 # --- 旧 .html → 新 .php（Phase 1: 店舗案内） ---
 RedirectMatch 301 ^/shoplist\.html$ /shoplist.php
 
-# --- Phase 2 公開時に有効化（profile.php / history.php 制作後にコメント解除） ---
-# RedirectMatch 301 ^/profile\.html$ /profile.php
-# RedirectMatch 301 ^/company\.html$ /profile.php#greeting
-# RedirectMatch 301 ^/access\.html$ /profile.php#access
-# RedirectMatch 301 ^/operation\.html$ /profile.php#operation
-# RedirectMatch 301 ^/history\.html$ /history.php
-# RedirectMatch 301 ^/history02\.html$ /history.php
-# RedirectMatch 301 ^/history03\.html$ /history.php
+# --- 旧 .html → 新 .php（Phase 2: 会社案内・会社沿革） ---
+RedirectMatch 301 ^/profile\.html$ /profile.php
+RedirectMatch 301 ^/company\.html$ /profile.php#greeting
+RedirectMatch 301 ^/access\.html$ /profile.php#access
+RedirectMatch 301 ^/operation\.html$ /profile.php#operation
+RedirectMatch 301 ^/history\.html$ /history.php
+RedirectMatch 301 ^/history02\.html$ /history.php
+RedirectMatch 301 ^/history03\.html$ /history.php
 
 # --- include / データ部品の直アクセス禁止（PHP側 defined('YBC') ガードと二重防御） ---
 RedirectMatch 403 ^/_(includes|data)/

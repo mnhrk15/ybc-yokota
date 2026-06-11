@@ -287,7 +287,7 @@ ksort($featured);
           <h2 class="about__title">わたしたちについて</h2>
           <p class="about__lead">美容を通じて、地域と人の未来をつくるトータルビューティーグループ</p>
         </div>
-        <a class="btn btn--ghost-line btn--lg" href="https://www.ybc-yokota.com/profile.html">
+        <a class="btn btn--ghost-line btn--lg" href="/profile.php">
           <span>会社案内を見る</span>
           <svg class="btn__icon" width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
         </a>

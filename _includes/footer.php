@@ -44,8 +44,8 @@
         <div class="footer-col">
           <h4 class="footer-col__title">会社案内</h4>
           <ul class="footer-col__list">
-            <li><a href="https://www.ybc-yokota.com/profile.html">会社案内</a></li>
-            <li><a href="https://www.ybc-yokota.com/history.html">会社沿革</a></li>
+            <li><a href="/profile.php">会社案内</a></li>
+            <li><a href="/history.php">会社沿革</a></li>
           </ul>
         </div>
         <div class="footer-col">
