@@ -1318,7 +1318,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin: 0;
   max-width: 185px;
 }
-.greeting__portrait img { border-radius: 2px; }
+.greeting__portrait img { border-radius: 2px; height: auto; }
 
 /* 事業部 */
 .operation__lead { font-size: 13px; line-height: 2.1; max-width: 860px; }
@@ -1380,7 +1380,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin: 0;
   max-width: 290px;
 }
-.staff-card img { border-radius: 2px; }
+.staff-card img { border-radius: 2px; height: auto; }
 .staff-card figcaption {
   margin-top: 10px;
   font-size: 13px;
@@ -1451,6 +1451,97 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   font-size: 11px;
   line-height: 1.8;
   color: var(--color-text);
+}
+
+/* === 16. History (history.php) =========================== */
+.history-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 230px));
+  justify-content: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+.history-people__item {
+  margin: 0;
+  max-width: 230px;
+}
+.history-people__item img { border-radius: 2px; height: auto; }
+.history-people__item figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  text-align: center;
+}
+.history-people__item figcaption span {
+  display: block;
+  font-size: 11px;
+  color: var(--color-text-soft);
+}
+
+.history-era {
+  padding-block: clamp(56px, 8vw, 88px);
+  scroll-margin-top: 90px;
+}
+.history-era__title {
+  font-family: var(--font-serif-jp);
+  font-weight: 500;
+  font-size: clamp(22px, 2.2vw, 28px);
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+.history-era__title .eyebrow {
+  display: block;
+  margin-bottom: 8px;
+}
+.timeline {
+  max-width: 860px;
+  border-left: 1px solid var(--color-line);
+  padding-left: clamp(20px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 28px);
+}
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 12px;
+}
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: calc(-1 * clamp(20px, 3vw, 36px) - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-brown);
+}
+.timeline__date {
+  font-family: var(--font-serif-jp);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+}
+.timeline__ad {
+  margin-left: 8px;
+  font-family: var(--font-serif-en);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-pink);
+}
+.timeline__body p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--color-text);
+}
+.timeline__body p + p { margin-top: 4px; }
+
+.history-note {
+  padding-bottom: clamp(56px, 8vw, 88px);
+  font-size: 12px;
+  color: var(--color-text-soft);
 }
 
 /* === 17. Responsive ====================================== */
@@ -1548,6 +1639,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .pillar-grid { grid-template-columns: 1fr; }
   .access-route { grid-template-columns: 1fr; }
   .access-steps { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
+
+  .timeline__item { grid-template-columns: 1fr; gap: 4px; }
 
   .news-list__item {
     display: flex;
