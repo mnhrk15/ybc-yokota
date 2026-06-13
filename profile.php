@@ -2,7 +2,7 @@
 define('YBC', true);
 require __DIR__ . '/_data/shops.php';
 $page = [
-  'title'       => '会社案内｜YOKOTA CORPORATION GROUP',
+  'title'       => '会社案内｜美容室・トータルビューティー企業 ヨコタコーポレーション',
   'description' => '株式会社ヨコタコーポレーションの会社案内。会社概要・経営理念・代表挨拶・事業部のご紹介・本社アクセス（京急線・市営地下鉄 上大岡駅 徒歩3分）をご覧いただけます。',
   'path'        => '/profile.php',
   'nav'         => 'profile',

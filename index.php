@@ -3,7 +3,7 @@ define('YBC', true);
 require __DIR__ . '/_data/news.php';
 require __DIR__ . '/_data/shops.php';
 $page = [
-  'title'       => 'YOKOTA CORPORATION GROUP｜トータルビューティーグループ',
+  'title'       => 'YOKOTA CORPORATION GROUP｜横浜・横須賀の美容室・サロングループ',
   'description' => '神奈川（横浜・横須賀エリア）を中心にヘア・まつ毛・ネイル・エステの複数ブランドサロンを展開する美容企業、ヨコタコーポレーショングループ。',
   'path'        => '/',
   'nav'         => 'top',

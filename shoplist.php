@@ -2,7 +2,7 @@
 define('YBC', true);
 require __DIR__ . '/_data/shops.php';
 $page = [
-  'title'       => '店舗案内｜YOKOTA CORPORATION GROUP',
+  'title'       => '店舗案内｜横浜・横須賀の美容室・サロン｜YOKOTA CORPORATION GROUP',
   'description' => '横浜（上大岡・二俣川・みなとみらい）・横須賀（横須賀中央・久里浜）エリアに展開するヨコタコーポレーショングループの美容室・サロンのご案内。各店舗の住所・電話番号・営業時間の一覧です。',
   'path'        => '/shoplist.php',
   'nav'         => 'shoplist',
