@@ -43,7 +43,7 @@
   </url>
   <!-- 募集要項（nailist/eye は非掲載のため除外） -->
   <url>
-    <loc>https://www.ybc-yokota.com/recruit/requirements/</loc>
+    <loc>https://www.ybc-yokota.com/recruit/requirements/index.php</loc>
     <lastmod>2026-06-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -74,7 +74,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.ybc-yokota.com/recruit/contact/new_graduate</loc>
+    <loc>https://www.ybc-yokota.com/recruit/contact/new_graduate.php</loc>
     <lastmod>2026-06-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

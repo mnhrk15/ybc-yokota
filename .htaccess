@@ -29,6 +29,8 @@ RedirectMatch 403 ^/_(includes|data)/
 # ※さくらのコントロールパネルで既に www 強制リダイレクトを設定していないことを
 #   確認してから有効化すること（二重リダイレクト／ループ防止）。有効化後は
 #   curl -sI http://ybc-yokota.com/ で Location: https://www.ybc-yokota.com/ を確認。
+# - この雛形はホスト名の正規化（non-www→www）のみ。http(www)→https の昇格は
+#   さくらの「常時SSL（無料SSL）」設定側に委ねる前提（必要なら %{HTTPS} off 条件を併用）。
 # RewriteEngine On
 # RewriteCond %{HTTP_HOST} ^ybc-yokota\.com$ [NC]
 # RewriteRule ^(.*)$ https://www.ybc-yokota.com/$1 [R=301,L]
