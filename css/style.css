@@ -23,7 +23,7 @@
 
   --color-ink:     #2f2a25;
   --color-text:    #3a342e;
-  --color-text-soft:#8a8079;
+  --color-text-soft:#6e645b;   /* AA: cream/white 上で ≥4.5:1（旧値は ~3.3:1で未達）。新規hexは a11y是正の意図的例外 */
 
   --color-dummy:      #ddd2c4;
   --color-dummy-dark: #c5b8a7;
