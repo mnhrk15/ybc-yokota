@@ -23,3 +23,12 @@ RedirectMatch 301 ^/history03\.html$ /history.php
 
 # --- include / データ部品の直アクセス禁止（PHP側 defined('YBC') ガードと二重防御） ---
 RedirectMatch 403 ^/_(includes|data)/
+
+# --- www 統一（公開時に有効化を検討） ---
+# 現状 ybc-yokota.com と www.ybc-yokota.com の両方が 200 を返す重複状態。
+# ※さくらのコントロールパネルで既に www 強制リダイレクトを設定していないことを
+#   確認してから有効化すること（二重リダイレクト／ループ防止）。有効化後は
+#   curl -sI http://ybc-yokota.com/ で Location: https://www.ybc-yokota.com/ を確認。
+# RewriteEngine On
+# RewriteCond %{HTTP_HOST} ^ybc-yokota\.com$ [NC]
+# RewriteRule ^(.*)$ https://www.ybc-yokota.com/$1 [R=301,L]

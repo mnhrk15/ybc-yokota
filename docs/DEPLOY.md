@@ -1,0 +1,79 @@
+# ybc-yokota（本体）デプロイ手順（さくらのマネージドサーバ / SSH + rsync）
+
+作成: 2026-06-14（セッション5）。RENEWAL_PLAN.md §5・§8 を前提とする。
+本番反映は RENEWAL_PLAN §5 のリリース順序（Phase 5）と本書の公開チェックリストに従うこと。
+
+## 0. 最重要ルール（先に読む）
+
+- **本体ドキュメントルートには、リポジトリ管理外の資産が大量に同居している**:
+  `/blog/`（Movable Type のNEWS・リクルートブログ・求人特集の記事すべて）、`/recruit/`
+  の旧ページ群、`mailformpro/`、過去画像 等。
+- したがって **本体ルートへの `--delete` 付き同期は絶対に行わない**（これらが全削除される）。
+- 本体ルートは「**リポジトリ管理対象のファイル/ディレクトリを明示列挙した限定同期**」とする。
+- 必ず `-n`（ドライラン）で差分を確認してから本実行する。
+
+## 1. デプロイマッピング（本体ルートのみ・限定同期）
+
+| リポジトリ側（明示列挙） | 本番側 | `--delete` |
+|---|---|---|
+| `index.php shoplist.php profile.php history.php robots.txt sitemap.xml .htaccess _includes _data css js assets` | ドキュメントルート直下 | **不可（同居資産があるため）** |
+
+```bash
+# 必ず -n（ドライラン）で差分を確認してから --delete を付けずに実行する
+rsync -avzn --exclude .git --exclude docs \
+  index.php shoplist.php profile.php history.php robots.txt sitemap.xml .htaccess \
+  _includes _data css js assets \
+  サーバー:/path/to/docroot/
+```
+
+同期前にサーバー側で対象ファイル/ディレクトリをドキュメントルート**外**へバックアップする
+（例: `~/backup/YYYYMMDD/`。web root 配下に置くと旧HTML・PHPソースが公開URLで露出するため不可
+— RENEWAL_PLAN §8）。
+
+## 2. /blog/（過去記事）の扱い — 触れない＝自動保全
+
+- 2026-06 調査時点で、ブログ3系統はいずれも **200 で生存・リポジトリ管理外**:
+  - `/blog/topics/` … 本体NEWS。**MT 5.12 の静的HTML**出力（最終 2020-07）。例: `/blog/topics/2020/07/post-6.html`
+  - `/blog/topic/` … リクルートブログ。**PHP 動的出力**（最終 2019頃・約53記事・index_2〜index_7.php）。例: `/blog/topic/2019/05/post-45.php`
+  - `/blog/feature/` … 求人特集。**PHP 動的出力**。例: `/blog/feature/2016/10/be-star-magazine-201504.php`
+- **過去記事URLを404にしないことが絶対条件**。上記の限定同期は `/blog/` を一切列挙しないため、
+  サーバー上の `/blog/` はそのまま残る（＝保全される）。`/blog/topic/`・`/blog/feature/` は
+  PHP実行環境の継続が前提（現状の本番は PHP 稼働中）。
+- 新トップの NEWS は `_data/news.php` 配列で管理し、各見出しは上記アーカイブ記事へリンクする
+  （MT への新規投稿はしない）。MT 管理画面（mt.cgi）は一般的パスでは 404。EOL CMS の
+  セキュリティリスクがあるため、所在を施主に確認し不要なら無効化を推奨（RENEWAL_PLAN §6）。
+
+## 3. DirectoryIndex の罠（公開時の必須確認）
+
+- 本体トップは `index.html` → `index.php` への置き換え。Apache の既定では `index.html` が
+  `index.php` より優先されることが多い。**旧 `index.html` がルートに残ると新トップが表示されない**。
+- 公開時に **旧 `index.html` がサーバーに残っていないこと**を必ず確認（バックアップ後に退避/削除）。
+- 旧 `.html`（shoplist/profile/company/access/operation/history/history02/history03）は `.htaccess`
+  の 301 で新 `.php` へ転送されるが、Redirect が効かない環境では旧HTMLが見え続けるため、
+  下記チェックリストで 301 を curl 全件確認する。
+
+## 4. robots.txt / sitemap.xml / www 統一
+
+- `robots.txt`・`sitemap.xml` は本リポジトリで新設済み（実サイトには未設置だった）。限定同期に含めて配置する。
+- 公開後、`https://www.ybc-yokota.com/robots.txt`・`/sitemap.xml` が 200 で返ることを確認し、
+  Google Search Console に sitemap を登録する。
+- **www 統一**: `.htaccess` 末尾に non-www → www の 301 雛形を**コメントアウトで用意**してある。
+  さくらのコントロールパネルで既に www 強制リダイレクトを設定していないことを確認してから有効化すること
+  （二重リダイレクト／ループ防止。RENEWAL_PLAN §9・§10.10）。
+
+## 5. 公開時チェックリスト（本体）
+
+1. 同期前にサーバー側対象を web root 外へバックアップ（`~/backup/YYYYMMDD/`）。
+2. 旧 `index.html` がルートに残っていないこと（DirectoryIndex の罠）。
+3. 旧 `.html` → 新 `.php` の 301 を curl 全件確認:
+   `shoplist / profile / company(#greeting) / access(#access) / operation(#operation) / history / history02 / history03`。
+4. `/_includes/`・`/_data/` への直アクセスが 403（または白画面 exit）。
+5. `/blog/` のサンプル記事が 200 のまま（例: `/blog/topics/2020/07/post-6.html`・`/blog/topic/2019/05/post-45.php`）。
+6. `robots.txt`・`sitemap.xml` が 200。Search Console に sitemap 登録。
+7. （施主確認後）www 統一を有効化し、`http://ybc-yokota.com/` → `https://www.ybc-yokota.com/` の 301 を確認。
+8. トップ NEWS の各見出しリンクがアーカイブ記事（200）へ遷移すること。
+
+## 6. git との関係
+
+リポジトリが常に正。サーバー上での直接編集は原則禁止（やむを得ず編集した場合はリポジトリへ逆反映）。
+ローカルの `php -S` は `.htaccess`（301 / 403）を解釈しないため、301/403 の検証は本番でのみ curl で行う。
