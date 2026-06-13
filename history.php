@@ -2,7 +2,7 @@
 define('YBC', true);
 require __DIR__ . '/_data/history.php';
 $page = [
-  'title'       => '会社沿革｜YOKOTA CORPORATION GROUP',
+  'title'       => '会社沿革｜美容室・トータルビューティー企業 ヨコタコーポレーション',
   'description' => '株式会社ヨコタコーポレーションの会社沿革。昭和32年のヨコタ理美容室設立から、横浜・横須賀エリアでのサロン展開、トータルビューティーグループとしての歩みをご紹介します。',
   'path'        => '/history.php',
   'nav'         => 'history',
@@ -54,6 +54,7 @@ require __DIR__ . '/_includes/header.php';
     </section>
 
     <!-- ============ Timeline ============ -->
+<?php $era_romaji = ['昭和' => 'SHOWA', '平成' => 'HEISEI', '令和' => 'REIWA']; ?>
 <?php $current_era = ''; ?>
 <?php foreach ($history as $h): ?>
 <?php if ($h['era'] !== $current_era): ?>
@@ -64,7 +65,7 @@ require __DIR__ . '/_includes/header.php';
 <?php endif; ?>
     <section class="history-era<?= $current_era === '' ? '' : ' profile-section--soft' ?>">
       <div class="l-container">
-        <h2 class="history-era__title"><span class="eyebrow"><?= $h['era'] === '昭和' ? 'SHOWA' : 'HEISEI' ?></span><?= htmlspecialchars($h['era'], ENT_QUOTES, 'UTF-8') ?></h2>
+        <h2 class="history-era__title"><span class="eyebrow"><?= isset($era_romaji[$h['era']]) ? $era_romaji[$h['era']] : '' ?></span><?= htmlspecialchars($h['era'], ENT_QUOTES, 'UTF-8') ?></h2>
         <ol class="timeline">
 <?php $current_era = $h['era']; ?>
 <?php endif; ?>
