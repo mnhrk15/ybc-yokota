@@ -65,13 +65,22 @@ rsync -avzn --exclude .git --exclude docs \
 
 1. 同期前にサーバー側対象を web root 外へバックアップ（`~/backup/YYYYMMDD/`）。
 2. 旧 `index.html` がルートに残っていないこと（DirectoryIndex の罠）。
-3. 旧 `.html` → 新 `.php` の 301 を curl 全件確認:
+3. **前段CDN（さくらウェブアクセラレータ）のキャッシュをパージしてから、以降 4〜9 の curl 検証を行う**。
+   本番は `server: nginx` ＋ `via: ApacheTrafficServer`（さくらウェブアクセラレータ）で、旧 `.html` 等は
+   `cache-control: s-maxage=300` / `x-cache: HIT` のエッジキャッシュ対象（実測）。rsync で差し替えても
+   TTL（最大300秒）切れまでエッジは旧コンテンツ・旧URLの応答を返すため、**パージしないと下記の検証が旧
+   キャッシュで誤判定する**（反映済みでも旧表示／未反映でも成功に見える）。
+   - さくらのコントロールパネルでウェブアクセラレータのキャッシュをパージ（または対象URLを個別パージ）。
+   - 各 curl は `-sI` で `x-cache: MISS` ／ `age` が十分小さいことを確認する。確実を期す場合は `-H 'Cache-Control: no-cache'` を併用。
+   - 動的フォーム `/recruit/contact/` も `x-cache: HIT` の共有キャッシュ対象になりうるため、フォームを
+     キャッシュ対象から外せるか／パージ運用について施主・事業者に確認する。
+4. 旧 `.html` → 新 `.php` の 301 を curl 全件確認:
    `shoplist / profile / company(#greeting) / access(#access) / operation(#operation) / history / history02 / history03`。
-4. `/_includes/`・`/_data/` への直アクセスが 403（または白画面 exit）。
-5. `/blog/` のサンプル記事が 200 のまま（例: `/blog/topics/2020/07/post-6.html`・`/blog/topic/2019/05/post-45.php`）。
-6. `robots.txt`・`sitemap.xml` が 200。Search Console に sitemap 登録。
-7. （施主確認後）www 統一を有効化し、`http://ybc-yokota.com/` → `https://www.ybc-yokota.com/` の 301 を確認。
-8. トップ NEWS の各見出しリンクがアーカイブ記事（200）へ遷移すること。
+5. `/_includes/`・`/_data/` への直アクセスが 403（または白画面 exit）。
+6. `/blog/` のサンプル記事が 200 のまま（例: `/blog/topics/2020/07/post-6.html`・`/blog/topic/2019/05/post-45.php`）。
+7. `robots.txt`・`sitemap.xml` が 200。Search Console に sitemap 登録。
+8. （施主確認後）www 統一を有効化し、`http://ybc-yokota.com/` → `https://www.ybc-yokota.com/` の 301 を確認。
+9. トップ NEWS の各見出しリンクがアーカイブ記事（200）へ遷移すること。
 
 ## 6. git との関係
 
