@@ -24,6 +24,21 @@ RedirectMatch 301 ^/history03\.html$ /history.php
 # --- include / データ部品の直アクセス禁止（PHP側 defined('YBC') ガードと二重防御） ---
 RedirectMatch 403 ^/_(includes|data)/
 
+# --- セキュリティ応答ヘッダ（サイト全体に適用） ---
+# 本ファイルはドキュメントルート直下に置かれるため、ここで設定したヘッダは配下の
+# /recruit/*（renewal・requirements・contact）にも継承される。よってセキュリティ
+# ヘッダはこの1箇所に集約し、採用側の .htaccess には重複設置しない。
+<IfModule mod_headers.c>
+  # MIMEタイプの推測（スニッフィング）を抑止
+  Header set X-Content-Type-Options "nosniff"
+  # クリックジャッキング対策（同一オリジンのフレーム内表示のみ許可）
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # HSTS は http→https 統一（さくらの常時SSL）と www 統一の確定後に有効化すること。
+  # 早すぎる有効化は http のみで到達中のサブパスをブラウザキャッシュ的に固定し
+  # 不達にしうるため、統一完了を確認してからコメントを解除する。
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
 # --- www 統一（公開時に有効化を検討） ---
 # 現状 ybc-yokota.com と www.ybc-yokota.com の両方が 200 を返す重複状態。
 # ※さくらのコントロールパネルで既に www 強制リダイレクトを設定していないことを
