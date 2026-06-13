@@ -178,7 +178,11 @@ ksort($featured);
             <li class="news-list__item">
               <span class="news-list__date"><?= htmlspecialchars($n['date'], ENT_QUOTES, 'UTF-8') ?></span>
               <span class="news-list__tag"><?= htmlspecialchars($n['tag'], ENT_QUOTES, 'UTF-8') ?></span>
+<?php if (isset($n['link'])): ?>
+              <a class="news-list__title" href="<?= htmlspecialchars($n['link'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($n['title'], ENT_QUOTES, 'UTF-8') ?></a>
+<?php else: ?>
               <span class="news-list__title"><?= htmlspecialchars($n['title'], ENT_QUOTES, 'UTF-8') ?></span>
+<?php endif; ?>
             </li>
 <?php endforeach; ?>
           </ul>

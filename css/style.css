@@ -735,6 +735,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   letter-spacing: 0.04em;
 }
 .news-list__title { color: var(--color-ink); }
+a.news-list__title { text-decoration: none; transition: color .2s; }
+a.news-list__title:hover { color: var(--color-pink); text-decoration: underline; }
 .info__news .btn { margin-top: 28px; }
 
 /* Instagram */
