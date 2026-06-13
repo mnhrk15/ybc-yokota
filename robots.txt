@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /_includes/
+Disallow: /_data/
+Allow: /
+
+Sitemap: https://www.ybc-yokota.com/sitemap.xml
