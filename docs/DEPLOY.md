@@ -16,12 +16,12 @@
 
 | リポジトリ側（明示列挙） | 本番側 | `--delete` |
 |---|---|---|
-| `index.php shoplist.php profile.php history.php robots.txt sitemap.xml .htaccess _includes _data css js assets` | ドキュメントルート直下 | **不可（同居資産があるため）** |
+| `index.php shoplist.php profile.php history.php news.php robots.txt sitemap.xml .htaccess _includes _data css js assets` | ドキュメントルート直下 | **不可（同居資産があるため）** |
 
 ```bash
 # 必ず -n（ドライラン）で差分を確認してから --delete を付けずに実行する
 rsync -avzn --exclude .git --exclude docs \
-  index.php shoplist.php profile.php history.php robots.txt sitemap.xml .htaccess \
+  index.php shoplist.php profile.php history.php news.php robots.txt sitemap.xml .htaccess \
   _includes _data css js assets \
   サーバー:/path/to/docroot/
 ```
@@ -39,9 +39,12 @@ rsync -avzn --exclude .git --exclude docs \
 - **過去記事URLを404にしないことが絶対条件**。上記の限定同期は `/blog/` を一切列挙しないため、
   サーバー上の `/blog/` はそのまま残る（＝保全される）。`/blog/topic/`・`/blog/feature/` は
   PHP実行環境の継続が前提（現状の本番は PHP 稼働中）。
-- 新トップの NEWS は `_data/news.php` 配列で管理し、各見出しは上記アーカイブ記事へリンクする
-  （MT への新規投稿はしない）。MT 管理画面（mt.cgi）は一般的パスでは 404。EOL CMS の
-  セキュリティリスクがあるため、所在を施主に確認し不要なら無効化を推奨（RENEWAL_PLAN §6）。
+- 新トップ／お知らせ一覧（`/news.php`）の NEWS は `_data/news.php` 配列で管理し、各記事は
+  自前の詳細ページ `/news.php?id={slug}` を持つ（一覧・詳細は単一の `news.php` が ?id で分岐）。
+  旧アーカイブ記事（`/blog/topics/…`）は出典・当時の写真の参照先として温存し、各詳細から誘導する
+  （旧→新の 301 はしない＝新旧併存・canonical と内部リンクで新を正とする方針）。MT への新規投稿はしない。
+  MT 管理画面（mt.cgi）は一般的パスでは 404。EOL CMS のセキュリティリスクがあるため、所在を施主に
+  確認し不要なら無効化を推奨（RENEWAL_PLAN §6）。
 
 ## 3. DirectoryIndex の罠（公開時の必須確認）
 
@@ -80,7 +83,10 @@ rsync -avzn --exclude .git --exclude docs \
 6. `/blog/` のサンプル記事が 200 のまま（例: `/blog/topics/2020/07/post-6.html`・`/blog/topic/2019/05/post-45.php`）。
 7. `robots.txt`・`sitemap.xml` が 200。Search Console に sitemap 登録。
 8. （施主確認後）www 統一を有効化し、`http://ybc-yokota.com/` → `https://www.ybc-yokota.com/` の 301 を確認。
-9. トップ NEWS の各見出しリンクがアーカイブ記事（200）へ遷移すること。
+9. トップ／フッターの「お知らせ」から `/news.php`（一覧・200）へ遷移し、各見出しが自前詳細
+   `/news.php?id={slug}`（200）を開くこと。各詳細の「ブログアーカイブでこの記事を見る」が
+   旧記事（`/blog/topics/…`・200）へ遷移すること（旧URLは温存）。未知 id（例 `?id=xxx`）が
+   `/news.php` へ 302 で戻ること。
 
 ## 6. git との関係
 
