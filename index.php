@@ -186,7 +186,7 @@ ksort($featured);
             </li>
 <?php endforeach; ?>
           </ul>
-          <a class="btn btn--ghost-line btn--sm" href="https://www.ybc-yokota.com/blog/topics/">
+          <a class="btn btn--ghost-line btn--sm" href="/news.php">
             <span>一覧を見る</span>
             <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
