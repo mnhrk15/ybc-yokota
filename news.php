@@ -68,12 +68,6 @@ require __DIR__ . '/_includes/header.php';
             <span>お知らせ一覧へ戻る</span>
             <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
-<?php if (isset($article['old_url'])): ?>
-          <p class="article-foot__legacy">
-            当時の写真・詳細は、この記事の旧ページ（ブログアーカイブ）でご覧いただけます。<br>
-            <a href="<?= htmlspecialchars($article['old_url'], ENT_QUOTES, 'UTF-8') ?>" rel="noopener">ブログアーカイブでこの記事を見る</a>
-          </p>
-<?php endif; ?>
         </div>
       </div>
     </section>
@@ -105,11 +99,6 @@ require __DIR__ . '/_includes/header.php';
           </li>
 <?php endforeach; ?>
         </ul>
-
-        <p class="article-foot__legacy news-archive-note">
-          さらに過去の記事は、ブログアーカイブでご覧いただけます。<br>
-          <a href="https://www.ybc-yokota.com/blog/topics/" rel="noopener">ブログアーカイブ（過去の記事）を見る</a>
-        </p>
       </div>
     </section>
 <?php endif; ?>
