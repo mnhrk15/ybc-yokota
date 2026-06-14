@@ -54,8 +54,12 @@
           <ul class="footer-col__list">
             <li><a href="https://www.ybc-yokota.com/recruit/renewal/">採用情報</a></li>
             <li><a href="https://www.ybc-yokota.com/recruit/requirements/">募集要項</a></li>
-            <li><a href="https://www.ybc-yokota.com/recruit/teaching/">教育システム</a></li>
-            <li><a href="https://www.ybc-yokota.com/blog/topic/">リクルートブログ</a></li>
+<?php /*
+   リクルートブログ（/blog/topic/ = 旧 Movable Type アーカイブ・最終2019年頃）は stale 資産のため非掲載。
+   施主が再開を希望した場合は、リニューアル版ブログ（news.php と同様の自前テンプレ、または /recruit/ 配下の
+   新規ページ）を用意し、下記の href を差し替えて、この <li> を有効化（コメント解除）する:
+            <li><a href="（リニューアル版リクルートブログのURL）">リクルートブログ</a></li>
+*/ ?>
             <li><a href="https://www.ybc-yokota.com/recruit/contact/">ご応募はこちら</a></li>
           </ul>
         </div>

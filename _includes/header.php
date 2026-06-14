@@ -51,6 +51,7 @@
       <nav class="global-nav" aria-label="グローバルナビゲーション">
         <ul class="global-nav__list">
           <li class="global-nav__item<?= $page['nav'] === 'top' ? ' global-nav__item--active' : '' ?>"><a href="<?= $page['nav'] === 'top' ? '#top' : '/' ?>">トップページ</a></li>
+          <li class="global-nav__item<?= $page['nav'] === 'news' ? ' global-nav__item--active' : '' ?>"><a href="/news.php">お知らせ</a></li>
           <li class="global-nav__item<?= $page['nav'] === 'shoplist' ? ' global-nav__item--active' : '' ?>"><a href="/shoplist.php">店舗案内</a></li>
           <li class="global-nav__item<?= $page['nav'] === 'profile' ? ' global-nav__item--active' : '' ?>"><a href="/profile.php">会社案内</a></li>
           <li class="global-nav__item<?= $page['nav'] === 'history' ? ' global-nav__item--active' : '' ?>"><a href="/history.php">会社沿革</a></li>
@@ -76,6 +77,7 @@
     <nav aria-label="モバイルナビゲーション">
       <ul class="mobile-menu__list">
         <li><a href="<?= $page['nav'] === 'top' ? '#top' : '/' ?>">トップページ</a></li>
+        <li><a href="/news.php">お知らせ</a></li>
         <li><a href="/shoplist.php">店舗案内</a></li>
         <li><a href="/profile.php">会社案内</a></li>
         <li><a href="/history.php">会社沿革</a></li>
