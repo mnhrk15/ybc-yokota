@@ -79,7 +79,7 @@ require __DIR__ . '/_includes/header.php';
             お客様のライフスタイルに合わせた上質なひとときを、<br>
             心からの想いに寄り添ってご提案しています。
           </p>
-          <a class="link-button" href="https://www.ybc-yokota.com/recruit/requirements/">
+          <a class="link-button" href="https://www.ybc-yokota.com/recruit/contact/">
             <span>転職をお考えの方へ</span>
             <svg class="link-button__arrow" width="18" height="18" aria-hidden="true"><use href="#i-chevron-right"/></svg>
           </a>
