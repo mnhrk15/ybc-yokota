@@ -66,11 +66,16 @@
         <div class="footer-col">
           <h4 class="footer-col__title">ブランドサイト</h4>
           <ul class="footer-col__list">
-            <li><a href="https://quol-salon.com/" target="_blank" rel="noopener noreferrer">Quol</a></li>
-            <li><a href="https://www.le-chocolat.jp/" target="_blank" rel="noopener noreferrer">le chocolat</a></li>
-            <li><a href="https://www.kamifusen-hair.com/" target="_blank" rel="noopener noreferrer">カミフウセン</a></li>
-            <li><a href="https://二俣川美容室.com/" target="_blank" rel="noopener noreferrer">BLUE-SKY</a></li>
-            <li><a href="https://上大岡美容院.com/" target="_blank" rel="noopener noreferrer">MINGLE yokohama</a></li>
+<?php
+            // 全店舗ぶんのサロン公式サイトを店舗データ（_data/shops.php = shoplist・トップカードと共通の単一ソース）から
+            // 自動生成する。footer は全ページ共通だが shops を読まないページ（news/history 等）もあるため require_once で
+            // 確実に読み込む（既に読込済みのページは realpath 一致で二重実行されない）。visible=false や url 空（Dearest 等）は除外。
+            require_once __DIR__ . '/../_data/shops.php';
+            foreach ($shops as $s):
+              if (empty($s['visible']) || $s['url'] === '') continue;
+?>
+            <li><a href="<?= htmlspecialchars($s['url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"><?= htmlspecialchars($s['name'] . ' ' . $s['branch'], ENT_QUOTES, 'UTF-8') ?></a></li>
+<?php endforeach; ?>
           </ul>
         </div>
       </div>
