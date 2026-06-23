@@ -7,7 +7,50 @@
 #   リスト（RENEWAL_PLAN.md §11）で旧URL→新URLの301を全件 curl 確認すること。
 # - 本番で Redirect が効かない場合は、旧URLと同名のPHPファイルを置いて
 #   header('Location: ...', true, 301) するフォールバックに切り替える。
+# - このファイルは本番ドキュメントルートの既存 .htaccess を「上書き」配置する。
+#   そのため下記「現行サーバ由来」ブロック（.htaccess自体の保護 / IP拒否リスト /
+#   HTTP→HTTPS 強制）は、本番から実体を取得して保全したもの。削除すると現行の
+#   迷惑アクセス遮断と常時SSLが失われるため、原則そのまま維持する（IP値の棚卸しは可）。
 # =========================================================
+
+# --- 現行サーバ由来①: .htaccess / .htpasswd 自体への直アクセス禁止 ---
+<FilesMatch "^\.(htaccess|htpasswd)$">
+    deny from all
+</FilesMatch>
+
+# --- 現行サーバ由来②: 迷惑アクセス IP/ホスト 拒否リスト（本番から保全） ---
+# 既知のスクレイパ／攻撃元。公開後も維持。新規追加・棚卸しは運用で実施。
+Order allow,deny
+allow from all
+deny from .your-server.de
+deny from ip5f5b4aca.dynamic.kabel-deutschland.de
+deny from .lyse.net
+deny from .vultr.com
+deny from .gorillaservers.com
+deny from .iaasdns.com
+deny from .linode.com
+deny from .hidehost.net
+deny from .paradisenetworks.net
+deny from 69.30.192.0/18
+deny from 202.182.96.0/20
+deny from 45.76.0.0/15
+deny from 139.180.128.0/19
+deny from 107.181.224.0/19
+deny from 104.250.128.0/19
+deny from 185.191.171.0/24
+deny from 198.204.247.48/29
+deny from 178.159.37.0/24
+deny from 69.167.0.0/19
+deny from 69.167.32.0/20
+deny from 20.52.129.229
+deny from 82.165.222.205
+
+# --- 現行サーバ由来③: HTTP → HTTPS 強制（本番から保全。常時SSLの実体はこの規則） ---
+# ※ ルート直下のみ。/recruit/ は独自 .htaccess が RewriteEngine On で本規則を継承しない点に注意
+#   （採用側 DEPLOY.md 参照。/recruit/* の https 強制は別途手当てが必要）。
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 # --- 旧 .html → 新 .php（Phase 1: 店舗案内） ---
 RedirectMatch 301 ^/shoplist\.html$ /shoplist.php
@@ -33,9 +76,9 @@ RedirectMatch 403 ^/_(includes|data)/
   Header set X-Content-Type-Options "nosniff"
   # クリックジャッキング対策（同一オリジンのフレーム内表示のみ許可）
   Header always set X-Frame-Options "SAMEORIGIN"
-  # HSTS は http→https 統一（さくらの常時SSL）と www 統一の確定後に有効化すること。
-  # 早すぎる有効化は http のみで到達中のサブパスをブラウザキャッシュ的に固定し
-  # 不達にしうるため、統一完了を確認してからコメントを解除する。
+  # HSTS は上記③で http→https を強制済みのため技術的には有効化可能だが、www 統一の
+  # 確定後に解除するのが安全（www/non-www の両系で https 到達を確認してから）。
+  # /recruit/* は③を継承しないため、HSTS 有効化前に /recruit/ 側の https 到達も確認すること。
   # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
@@ -44,8 +87,9 @@ RedirectMatch 403 ^/_(includes|data)/
 # ※さくらのコントロールパネルで既に www 強制リダイレクトを設定していないことを
 #   確認してから有効化すること（二重リダイレクト／ループ防止）。有効化後は
 #   curl -sI http://ybc-yokota.com/ で Location: https://www.ybc-yokota.com/ を確認。
-# - この雛形はホスト名の正規化（non-www→www）のみ。http(www)→https の昇格は
-#   さくらの「常時SSL（無料SSL）」設定側に委ねる前提（必要なら %{HTTPS} off 条件を併用）。
-# RewriteEngine On
+# - この雛形はホスト名の正規化（non-www→www）のみ。http→https の昇格は上記③が担う。
+#   www を有効化する場合は二重リダイレクト（http→https→www の2ホップ）を避けるため、
+#   ③より前に「non-www かつ http なら一発で https://www へ」をまとめる形が望ましい。
+# - RewriteEngine は③で既に On のため、有効化時に重複させないこと。
 # RewriteCond %{HTTP_HOST} ^ybc-yokota\.com$ [NC]
 # RewriteRule ^(.*)$ https://www.ybc-yokota.com/$1 [R=301,L]

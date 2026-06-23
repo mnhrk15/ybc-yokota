@@ -30,6 +30,20 @@ rsync -avzn --exclude .git --exclude docs \
 （例: `~/backup/YYYYMMDD/`。web root 配下に置くと旧HTML・PHPソースが公開URLで露出するため不可
 — RENEWAL_PLAN §8）。
 
+### 1-1. ルート `.htaccess` の扱い（重要・上書き配置）
+
+本リポジトリの `.htaccess` は本番ルートの既存 `.htaccess` を**上書き**配置する。本番実体（2026-06-23 取得スナップショット）を
+確認した結果、現行ルート `.htaccess` の中身は **① `.htaccess`/`.htpasswd` 自体の保護 ② 迷惑アクセスの IP/ホスト拒否リスト
+③ HTTP→HTTPS 強制リダイレクト** の3点のみで、**`/blog/` 等の rewrite や旧 .html→.php の 301 は存在しない**。
+この①②③はリポジトリ版 `.htaccess` の冒頭に保全済みで、そこへリニューアルの規則（旧.html→.php 301／`_includes`・`_data` の 403／
+セキュリティヘッダ nosniff・SAMEORIGIN／www 雛形）を足してある。したがって上書きしても現行の迷惑遮断と常時SSLは失われない。
+
+- **上書き前に必ず本番の現行 `.htaccess` を取得し、リポジトリ版と `diff` すること。** スナップショット取得（2026-06-23）
+  以降に IP 拒否リストへ追記がある可能性があるため、新規 `deny from …` 行があればリポジトリ版へマージしてから配置する。
+- 常時SSL（http→https）の実体は③の RewriteRule。HSTS はこの③が前提のため、www 統一の確定後に有効化可（`.htaccess` 内コメント参照）。
+- 注意: `/recruit/` は**独自の `.htaccess`** を持ち、そこで `RewriteEngine On` するためルートの③（https 強制）を**継承しない**。
+  `/recruit/*` の https 強制は採用リポジトリ側 DEPLOY で別途手当てする（採用 `docs/DEPLOY.md` 参照）。
+
 ## 2. /blog/（過去記事）の扱い — 触れない＝自動保全
 
 - 2026-06 調査時点で、ブログ3系統はいずれも **200 で生存・リポジトリ管理外**:
