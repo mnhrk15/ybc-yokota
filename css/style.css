@@ -18,7 +18,7 @@
   --color-line:         #d9cdbe;
   --color-line-soft:    #ece3d6;
 
-  --color-pink:        #a85e64;   /* AA on white (4.72:1) for eyebrow/accent text */
+  --color-pink:        #934d54;   /* AA: 白上6.1:1・bg-soft #f5ede2 上5.5:1・bg-accent #efe3d3 上4.84:1 で eyebrow/小サイズaccent文字が全背景AA達成。旧 #a85e64 は白上のみAA（クリーム背景上 3.7〜4.1:1 で未達）。新規hexは a11y是正の意図的例外 */
   --color-pink-soft:   #d9a6a9;
 
   --color-ink:     #2f2a25;

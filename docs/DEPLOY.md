@@ -84,11 +84,19 @@ rsync -avzn --exclude .git --exclude docs \
 7. `robots.txt`・`sitemap.xml` が 200。Search Console に sitemap 登録。
 8. （施主確認後）www 統一を有効化し、`http://ybc-yokota.com/` → `https://www.ybc-yokota.com/` の 301 を確認。
 9. トップ／フッターの「お知らせ」から `/news.php`（一覧・200）へ遷移し、各見出しが自前詳細
-   `/news.php?id={slug}`（200）を開くこと。各詳細の「ブログアーカイブでこの記事を見る」が
-   旧記事（`/blog/topics/…`・200）へ遷移すること（旧URLは温存）。未知 id（例 `?id=xxx`）が
-   `/news.php` へ 302 で戻ること。
+   `/news.php?id={slug}`（200）を開くこと。未知 id（例 `?id=xxx`）が `/news.php` へ 302 で戻ること。
+   各詳細は自前ホストで完結し、**旧ブログ（`/blog/topics/…`）への誘導リンクは出力しない方針**
+   （施主決定。`old_url` は将来の画像移植時の参照元としてデータに保持のみ＝描画しない）。
+   旧 `/blog/topics/…` 記事自体は 200 のまま温存される点は §2・本チェックリスト 6 で別途確認する。
 
-## 6. git との関係
+## 6. git との関係（本番に配置するブランチ）
 
-リポジトリが常に正。サーバー上での直接編集は原則禁止（やむを得ず編集した場合はリポジトリへ逆反映）。
-ローカルの `php -S` は `.htaccess`（301 / 403）を解釈しないため、301/403 の検証は本番でのみ curl で行う。
+- **本番ドキュメントルートへ rsync するのは `main` ブランチ（リニューアル成果 `feature/php-include` をマージ済みの状態）の作業ツリー。**
+  リニューアルの全成果は現状 `feature/php-include` 上にあるため、**公開前に `feature/php-include` を `main` へマージして push** すること。
+  未マージの旧 `main` を誤って同期すると、リニューアル前のコードが本番に出る。
+- rsync（§1）実行直前に、配置元リポジトリで以下を必ず目視確認してから同期する:
+  - `git branch --show-current` が `main`（`feature/php-include` マージ済み）であること
+  - `git status` がクリーン（未コミットの変更が無い）であること
+  - `git rev-parse --short HEAD` が `feature/php-include` をマージしたコミットを指すこと
+- リポジトリが常に正。サーバー上での直接編集は原則禁止（やむを得ず編集した場合はリポジトリへ逆反映）。
+- ローカルの `php -S` は `.htaccess`（301 / 403）を解釈しないため、301/403 の検証は本番でのみ curl で行う。
