@@ -93,6 +93,9 @@ rsync -avzn --exclude .git --exclude docs \
      キャッシュ対象から外せるか／パージ運用について施主・事業者に確認する。
 4. 旧 `.html` → 新 `.php` の 301 を curl 全件確認:
    `shoplist / profile / company(#greeting) / access(#access) / operation(#operation) / history / history02 / history03`。
+   - http 発の旧 `.html` は「http→https（③）→.php（RedirectMatch）」の**2〜3ホップ**になる（旧 .html は --delete なし同期で
+     サーバに残存するため）。`curl -sIL http://www.ybc-yokota.com/shoplist.html` で**最終到達が https の `.php`（200）**であること、
+     リダイレクト総数が 2〜3 の許容範囲（無限ループしていない）ことを確認する。
 5. `/_includes/`・`/_data/` への直アクセスが 403（または白画面 exit）。
 6. `/blog/` のサンプル記事が 200 のまま（例: `/blog/topics/2020/07/post-6.html`・`/blog/topic/2019/05/post-45.php`）。
 7. `robots.txt`・`sitemap.xml` が 200。Search Console に sitemap 登録。
