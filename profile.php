@@ -108,10 +108,14 @@ $map_link    = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
             <dt>従業員数</dt>
             <dd>110名</dd>
           </div>
+          <!-- 関連会社 株式会社ヨコタクリエイティブ: 現行 profile.html では非表示(コメントアウト)。
+               現在も関連会社として掲載してよいか施主確認が取れるまで本番同様に非表示。確認取れ次第このコメントを解除する。 -->
+          <!--
           <div class="profile-table__row">
             <dt>関連会社</dt>
             <dd>株式会社ヨコタクリエイティブ</dd>
           </div>
+          -->
         </dl>
       </div>
     </section>
@@ -242,6 +246,9 @@ $map_link    = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
                  loading="lazy" decoding="async">
             <figcaption><span>部長</span>佐藤 直基</figcaption>
           </figure>
+          <!-- 次長 西田 洋一: 現行 operation.html では非表示(コメントアウト)。在籍・現肩書の施主確認が取れるまで
+               本番同様に非表示とする。確認取れ次第このコメントを解除する(退職・肩書変更ならブロックごと削除/修正)。 -->
+          <!--
           <figure class="staff-card">
             <img src="assets/images/profile/staff-nishida.jpg"
                  alt="次長 西田 洋一"
@@ -249,6 +256,7 @@ $map_link    = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
                  loading="lazy" decoding="async">
             <figcaption><span>次長</span>西田 洋一</figcaption>
           </figure>
+          -->
         </div>
       </div>
     </section>
