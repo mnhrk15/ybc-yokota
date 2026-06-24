@@ -55,16 +55,23 @@ rsync -avzn --exclude .git --exclude docs \
   PHP実行環境の継続が前提（現状の本番は PHP 稼働中）。
 - 新トップ／お知らせ一覧（`/news.php`）の NEWS は `_data/news.php` 配列で管理し、各記事は
   自前の詳細ページ `/news.php?id={slug}` を持つ（一覧・詳細は単一の `news.php` が ?id で分岐）。
-  旧アーカイブ記事（`/blog/topics/…`）は出典・当時の写真の参照先として温存し、各詳細から誘導する
+  旧アーカイブ記事（`/blog/topics/…`）は出典・当時の写真の参照先として温存するが、各詳細は自前ホストで完結し
+  旧ブログへの誘導リンクは出力しない（`old_url` はデータ保持のみ＝描画しない。施主決定。`_data/news.php` 冒頭注記参照）
   （旧→新の 301 はしない＝新旧併存・canonical と内部リンクで新を正とする方針）。MT への新規投稿はしない。
   MT 管理画面（mt.cgi）は一般的パスでは 404。EOL CMS のセキュリティリスクがあるため、所在を施主に
   確認し不要なら無効化を推奨（RENEWAL_PLAN §6）。
 
 ## 3. DirectoryIndex の罠（公開時の必須確認）
 
-- 本体トップは `index.html` → `index.php` への置き換え。Apache の既定では `index.html` が
-  `index.php` より優先されることが多い。**旧 `index.html` がルートに残ると新トップが表示されない**。
-- 公開時に **旧 `index.html` がサーバーに残っていないこと**を必ず確認（バックアップ後に退避/削除）。
+- 本体トップは `index.php`。本番スナップショット（2026-06-23）のルート直下に `index.html`/`index.htm` は
+  **存在しない**ため、`index.php` を上書き配置すれば `/` は新トップを返す見込み（さくら既定 DirectoryIndex は
+  `index.html index.htm index.php` 系で、下記の旧候補はいずれも対象外）。
+- ただし旧トップ候補として `index.swf`（約1MB）・`index2.html`・`index_old.html`・`index_test.html`・
+  `index_*.php`（`index_test.php` / `index_20150224.php` 等）・`index.php.bad`・`index.php.org` が残存する。
+  これらは既定 DirectoryIndex の対象外で `/` に自動配信されないが、(a) 公開後に
+  `curl -sI https://www.ybc-yokota.com/` と本文取得で配信元が**新 `index.php`（新マークアップ）**であることを必ず確認、
+  (b) 独自の `DirectoryIndex` をサーバに追加しないこと、(c) バックアップ後に上記旧 `index*` 群を web root 外へ退避（ハイジーン）を推奨。
+  なお `index.html`/`index.htm` が再出現していないことも念のため確認する。
 - 旧 `.html`（shoplist/profile/company/access/operation/history/history02/history03）は `.htaccess`
   の 301 で新 `.php` へ転送されるが、Redirect が効かない環境では旧HTMLが見え続けるため、
   下記チェックリストで 301 を curl 全件確認する。
@@ -81,7 +88,8 @@ rsync -avzn --exclude .git --exclude docs \
 ## 5. 公開時チェックリスト（本体）
 
 1. 同期前にサーバー側対象を web root 外へバックアップ（`~/backup/YYYYMMDD/`）。
-2. 旧 `index.html` がルートに残っていないこと（DirectoryIndex の罠）。
+2. 配信元が新 `index.php` であること（DirectoryIndex の罠・§3 参照。`index.html`/`index.htm` は本番に不在だが
+   再出現していないことも確認し、旧 `index*` 群はバックアップ後に web root 外へ退避）。
 3. **前段CDN（さくらウェブアクセラレータ）のキャッシュをパージしてから、以降 4〜9 の curl 検証を行う**。
    本番は `server: nginx` ＋ `via: ApacheTrafficServer`（さくらウェブアクセラレータ）で、旧 `.html` 等は
    `cache-control: s-maxage=300` / `x-cache: HIT` のエッジキャッシュ対象（実測）。rsync で差し替えても
