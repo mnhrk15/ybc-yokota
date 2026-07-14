@@ -61,8 +61,24 @@ require __DIR__ . '/_includes/header.php';
       <div class="l-container">
         <div class="article-body">
 <?php foreach ((isset($article['body']) ? $article['body'] : []) as $block): ?>
-<?php if (isset($block['type']) && $block['type'] === 'p'): ?>
+<?php $block_type = isset($block['type']) ? $block['type'] : ''; ?>
+<?php if ($block_type === 'p' && isset($block['lines']) && is_array($block['lines'])): ?>
+<?php // 複数行段落（受賞者名簿など）。各行を個別にエスケープして <br> で連結する。 ?>
+          <p><?php
+            $esc_lines = [];
+            foreach ($block['lines'] as $body_line) {
+              $esc_lines[] = htmlspecialchars($body_line, ENT_QUOTES, 'UTF-8');
+            }
+            echo implode('<br>', $esc_lines);
+          ?></p>
+<?php elseif ($block_type === 'p'): ?>
           <p><?= htmlspecialchars(isset($block['text']) ? $block['text'] : '', ENT_QUOTES, 'UTF-8') ?></p>
+<?php elseif ($block_type === 'h'): ?>
+          <h2 class="article-body__heading"><?= htmlspecialchars(isset($block['text']) ? $block['text'] : '', ENT_QUOTES, 'UTF-8') ?></h2>
+<?php elseif ($block_type === 'img' && isset($block['src'], $block['w'], $block['h'])): ?>
+          <figure class="article-body__figure">
+            <img src="<?= htmlspecialchars($block['src'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars(isset($block['alt']) ? $block['alt'] : '', ENT_QUOTES, 'UTF-8') ?>" width="<?= (int)$block['w'] ?>" height="<?= (int)$block['h'] ?>" loading="lazy" decoding="async">
+          </figure>
 <?php endif; ?>
 <?php endforeach; ?>
         </div>

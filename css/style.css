@@ -1558,6 +1558,27 @@ a.news-list__title:hover { color: var(--color-pink); text-decoration: underline;
 .article-body p + p {
   margin-top: 1.4em;
 }
+.article-body__heading {
+  margin-top: 2.4em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+.article-body__heading + p {
+  margin-top: 0.5em;
+}
+.article-body__figure {
+  margin: clamp(24px, 4vw, 36px) 0;
+}
+.article-body__figure img {
+  max-width: min(100%, 560px);
+  height: auto;
+  border-radius: 2px;
+}
+.article-body__figure + p {
+  margin-top: 1.4em;
+}
 .article-foot {
   margin-top: clamp(32px, 5vw, 48px);
   padding-top: 24px;
