@@ -216,7 +216,7 @@ $map_link    = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode
           <h2 class="profile-section__title">事業部のご紹介</h2>
         </header>
         <p class="operation__lead">
-          株式会社ヨコタコーポレーションの営業管理部として、横浜地区に展開している美容院の運営を行っております。<br>
+          株式会社ヨコタコーポレーションの営業管理部として、横浜・横須賀エリアに展開している美容院の運営を行っております。<br>
           運営ブランド: <?= htmlspecialchars(implode('、', $brands), ENT_QUOTES, 'UTF-8') ?>
         </p>
         <h3 class="operation__subtitle">店舗運営のコンセプト</h3>
