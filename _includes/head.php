@@ -13,12 +13,12 @@ $og_image = BASE_URL . (isset($page['og_image']) ? $page['og_image'] : '/assets/
   <meta name="description" content="<?= htmlspecialchars($page['description'], ENT_QUOTES, 'UTF-8') ?>">
   <meta name="theme-color" content="#faf6f0">
   <!-- canonical / og:url はトップページ置き換え前提の想定URL。デプロイ先が変わる場合は要調整 -->
-  <link rel="canonical" href="<?= BASE_URL . $page['path'] ?>">
+  <link rel="canonical" href="<?= htmlspecialchars(BASE_URL . $page['path'], ENT_QUOTES, 'UTF-8') ?>">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="<?= htmlspecialchars($page['title'], ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:description" content="<?= htmlspecialchars($page['description'], ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:url" content="<?= BASE_URL . $page['path'] ?>">
+  <meta property="og:url" content="<?= htmlspecialchars(BASE_URL . $page['path'], ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:image" content="<?= htmlspecialchars($og_image, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">

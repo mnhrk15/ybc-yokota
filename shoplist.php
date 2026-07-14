@@ -21,7 +21,13 @@ foreach ($shops as $s) {
   if (empty($s['visible'])) {
     continue;
   }
-  $areas[$s['area']]['shops'][] = $s;
+  $area_key = isset($s['area']) ? $s['area'] : '';
+  // 未定義エリア（タイポや新エリア）は無ラベルの幻セクション生成や件数膨張を避けるため表示対象外。
+  // 新エリアを追加する場合は上の $areas に 'en'/'label' 付きで定義を追加すること。
+  if (!isset($areas[$area_key])) {
+    continue;
+  }
+  $areas[$area_key]['shops'][] = $s;
   $total++;
 }
 ?>

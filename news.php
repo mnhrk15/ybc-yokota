@@ -3,13 +3,17 @@ define('YBC', true);
 require __DIR__ . '/_data/news.php';
 
 // id 指定があれば該当記事を引く（関数を使わず foreach + if で検索）。
-$req_id  = isset($_GET['id']) ? $_GET['id'] : '';
+// id は文字列のみ受け付ける（?id[]=… の配列入力は '' 扱いで一覧へ）。
+$req_id  = (isset($_GET['id']) && is_string($_GET['id'])) ? $_GET['id'] : '';
 $article = null;
-foreach ($news as $n):
-  if (isset($n['slug']) && $n['slug'] === $req_id):
-    $article = $n;
-  endif;
-endforeach;
+if ($req_id !== ''):
+  foreach ($news as $n):
+    if (isset($n['slug']) && $n['slug'] === $req_id):
+      $article = $n;
+      break; // 最初の一致を採用（重複slug混入時の last-wins を防ぐ）
+    endif;
+  endforeach;
+endif;
 
 // 未知の id は一覧へ戻す（head.php を読み込む前にリダイレクト）。
 if ($req_id !== '' && $article === null):
@@ -56,9 +60,9 @@ require __DIR__ . '/_includes/header.php';
     <section class="profile-section">
       <div class="l-container">
         <div class="article-body">
-<?php foreach ($article['body'] as $block): ?>
-<?php if ($block['type'] === 'p'): ?>
-          <p><?= htmlspecialchars($block['text'], ENT_QUOTES, 'UTF-8') ?></p>
+<?php foreach ((isset($article['body']) ? $article['body'] : []) as $block): ?>
+<?php if (isset($block['type']) && $block['type'] === 'p'): ?>
+          <p><?= htmlspecialchars(isset($block['text']) ? $block['text'] : '', ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 <?php endforeach; ?>
         </div>
