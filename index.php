@@ -15,27 +15,25 @@ require __DIR__ . '/_includes/header.php';
     <!-- ============ Hero ============ -->
     <section class="hero">
       <picture>
+        <source type="image/webp" media="(max-width: 768px)" srcset="assets/images/hero-sp.webp">
+        <source media="(max-width: 768px)" srcset="assets/images/hero-sp.jpg">
         <source type="image/webp" srcset="assets/images/hero.webp">
         <img class="hero__bg"
              src="assets/images/hero.jpg"
              alt=""
-             width="1376" height="768"
+             width="1557" height="672"
              loading="eager"
              decoding="async"
              fetchpriority="high">
       </picture>
-      <div class="hero__veil" aria-hidden="true"></div>
 
       <div class="hero__content">
         <div class="hero__copy">
           <h1 class="hero__title">
-            わたしらしく、<br>
-            美しく、心地よく。
+            ヨコタコーポレーション<br>
+            <span class="hero__title-en">group</span><br>
+            <span class="hero__title-en hero__title-en--lg">OFFICIAL</span>
           </h1>
-          <p class="hero__lead">
-            ヘアから、まつ毛・ネイル・エステまで、<br>
-            暮らしに寄り添う上質な時間をお届けします。
-          </p>
         </div>
       </div>
 
