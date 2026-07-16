@@ -49,6 +49,9 @@ deny from 82.165.222.205
 # ※ ルート直下のみ。/recruit/ は独自 .htaccess が RewriteEngine On で本規則を継承しない点に注意
 #   （採用側 DEPLOY.md 参照。/recruit/* の https 強制は別途手当てが必要）。
 RewriteEngine On
+# www 統一（2026-07-16 有効化・施主確定 B-1）: non-www は https 昇格も同時に1ホップで www へ
+RewriteCond %{HTTP_HOST} ^ybc-yokota\.com$ [NC]
+RewriteRule ^(.*)$ https://www.ybc-yokota.com/$1 [R=301,L]
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
@@ -82,14 +85,9 @@ RedirectMatch 403 ^/_(includes|data)/
   # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
-# --- www 統一（公開時に有効化を検討） ---
-# 現状 ybc-yokota.com と www.ybc-yokota.com の両方が 200 を返す重複状態。
-# ※さくらのコントロールパネルで既に www 強制リダイレクトを設定していないことを
-#   確認してから有効化すること（二重リダイレクト／ループ防止）。有効化後は
-#   curl -sI http://ybc-yokota.com/ で Location: https://www.ybc-yokota.com/ を確認。
-# - この雛形はホスト名の正規化（non-www→www）のみ。http→https の昇格は上記③が担う。
-#   www を有効化する場合は二重リダイレクト（http→https→www の2ホップ）を避けるため、
-#   ③より前に「non-www かつ http なら一発で https://www へ」をまとめる形が望ましい。
-# - RewriteEngine は③で既に On のため、有効化時に重複させないこと。
-# RewriteCond %{HTTP_HOST} ^ybc-yokota\.com$ [NC]
-# RewriteRule ^(.*)$ https://www.ybc-yokota.com/$1 [R=301,L]
+# --- www 統一 ---
+# 2026-07-16 有効化済み（施主確定 B-1）。規則は上記③ブロックへ統合
+# （二重リダイレクト回避のため non-www→https://www を https 強制より前に配置）。
+# さくらのコントロールパネル側に www 強制が無いこと（non-www が素で 200 を返すこと）は
+# 有効化前に実測で確認済み。有効化後の確認:
+#   curl -sI http://ybc-yokota.com/  → Location: https://www.ybc-yokota.com/（1ホップ）
